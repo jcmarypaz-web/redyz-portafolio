@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redyz · Portafolio de contenido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, cálida, segura; blanco con aire y visos de color.
+   IDEA: un estudio de luz: capas de vidrio flotando sobre una malla de color.
+   PICTURE: hero en parallax con orbes de malla (oliva, amarillo, lila) y tarjetas de vidrio con cifras reales.
+   COLOUR+TYPE: blanco #f8f8f4, tinta #1d1e1a, oliva, amarillo, lila a baja opacidad; Wix Madefor Display + Inter.
+   LAYOUT: bento grid de vidrio, botones neumórficos, tres opciones en pestañas, resultados al final. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f8f8f4,#141512);--ink:light-dark(#1d1e1a,#f1f0ea);--soft:light-dark(#5b5d55,#b9b8ae);--faint:light-dark(#8a8c82,#8b8a80);
+  --olive:#7f8c4c;--yellow:#f2d35b;--lilac:#b7a3ea;
+  --glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));--glass2:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));
+  --line:light-dark(rgba(29,30,26,.1),rgba(241,240,234,.12));
+  --nl:light-dark(#ffffff,#1d1e1a);--nd:light-dark(#dcdcd3,#0a0b09);
+  --dark:light-dark(#1d1e1a,#f1f0ea);--darkink:light-dark(#f8f8f4,#141512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Wix Madefor Display',Inter,sans-serif;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.6vw,48px);font-weight:600}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,104px) 0;position:relative}
+.lead{color:var(--soft);max-width:62ch;margin-top:14px;font-size:17px}
+.tag{font-size:13px;font-weight:500;color:var(--olive)}
+.mesh{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.o1{width:52vw;height:52vw;left:-12vw;top:-14vw;background:var(--olive);opacity:.22}
+.o2{width:40vw;height:40vw;right:-8vw;top:4vh;background:var(--lilac);opacity:.32}
+.o3{width:36vw;height:36vw;left:30vw;top:46vh;background:var(--yellow);opacity:.26}
+.o4{width:30vw;height:30vw;right:6vw;top:110vh;background:var(--olive);opacity:.14}
+.glass{background:linear-gradient(150deg,var(--glass2),var(--glass));backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.1));box-shadow:0 1px 0 light-dark(#fff,rgba(255,255,255,.06)) inset,0 24px 48px -28px light-dark(rgba(60,62,40,.28),rgba(0,0,0,.6));border-radius:26px}
+.neu{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;font:600 15px 'Wix Madefor Display',Inter,sans-serif;color:var(--ink);background:var(--bg);text-decoration:none;cursor:pointer;box-shadow:6px 6px 14px var(--nd),-6px -6px 14px var(--nl);transition:box-shadow .2s,transform .2s}
+.neu:hover{transform:translateY(-1px)}
+.neu:active,.neu[aria-selected=true]{box-shadow:inset 4px 4px 10px var(--nd),inset -4px -4px 10px var(--nl)}
+.neu:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.neu.solid{background:var(--dark);color:var(--darkink)}
+nav{position:sticky;top:0;z-index:50;padding:12px 0}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 22px;border-radius:999px}
+.logo{font:800 20px 'Wix Madefor Display',sans-serif;letter-spacing:.02em}
+.links{display:flex;gap:22px;font-size:14px;color:var(--soft)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+@media(max-width:760px){.links{display:none}}
+.hero{min-height:calc(100svh - 76px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:32px 0 56px}
+.hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:700;line-height:.98}
+.hero h1 span{font-weight:400;color:var(--soft)}
+.hero .lead{font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.stage{position:relative;height:min(560px,64vh)}
+.layer{position:absolute;will-change:transform}
+.photo{inset:6% 14% 10% 10%;display:grid;place-items:center;text-align:center;color:var(--faint);font-size:14px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chip{padding:16px 20px;border-radius:20px}
+.chip b{display:block;font:700 30px 'Wix Madefor Display',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.chip small{color:var(--soft);font-size:13px}
+.c1{left:0;bottom:4%}.c2{right:0;top:8%}.c3{right:4%;bottom:18%}
+.ring{width:150px;height:150px;border-radius:50%;border:1px solid var(--line);left:-4%;top:2%}
+.dot{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--yellow));opacity:.85;right:22%;top:-2%}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:auto}.stage{height:440px}}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
+.cell{padding:28px}
+.s4{grid-column:span 4}.s8{grid-column:span 8}
+@media(max-width:900px){.s4{grid-column:span 12}.s8{grid-column:span 12}}
+.me{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:22px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--faint);font-size:12px;text-align:center;padding:8px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:520px){.me{grid-template-columns:1fr}.me .avatar{width:120px}}
+.team{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.member{display:flex;align-items:center;gap:12px;flex:1 1 180px}
+.member .avatar{width:56px;border-radius:50%;font-size:10px}
+.member small{display:block;color:var(--soft);font-size:13px}
+.big{font:700 clamp(40px,5vw,60px) 'Wix Madefor Display',sans-serif;letter-spacing:-.03em;line-height:1}
+.muted{color:var(--soft);font-size:15px}
+.brands{overflow:hidden;padding:22px 0;margin-top:18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:roll 50s linear infinite}
+.brand{flex:none;min-width:170px;height:76px;display:grid;place-items:center;padding:0 22px;border-radius:18px;font:600 16px 'Wix Madefor Display',sans-serif;color:var(--soft);white-space:nowrap}
+.brand img{max-height:44px;max-width:140px}
+@keyframes roll{to{transform:translateX(-50%)}}
+.tabs{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.panel{margin-top:34px}
+.panel[hidden]{display:none}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+.plan{padding:30px;display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:linear-gradient(150deg,light-dark(rgba(242,211,91,.42),rgba(242,211,91,.16)),var(--glass))}
+.plan .price{font:700 34px 'Wix Madefor Display',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.plan .price span{font:400 14px Inter,sans-serif;color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px;color:var(--soft)}
+.plan li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--olive)}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--dark);color:var(--darkink)}
+.sub{margin-top:48px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sub h3{font-size:24px}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 24px;scrollbar-width:thin}
+.card{flex:0 0 230px;scroll-snap-align:start;padding:10px;display:flex;flex-direction:column;gap:10px;border-radius:24px}
+.embed-on .card{flex-basis:290px}
+.poster{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px;text-decoration:none;color:#1d1e1a}
+.poster .pf,.poster .play,.poster .cap{position:relative}
+.pf{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.78)}
+.play{align-self:center;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(8px)}
+.cap{font-size:13px;font-weight:500;line-height:1.35}
+.poster.embed{padding:0;background:#000}.poster.embed.instagram{background:#fff}
+.poster.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.meta{padding:0 6px 4px}
+.meta strong{font:600 15px 'Wix Madefor Display',sans-serif;display:block}
+.stats{display:grid;gap:4px;margin-top:8px;text-align:center}
+.stats div{font-size:11px;color:var(--faint)}
+.stats b{display:block;font:600 14px 'Wix Madefor Display',sans-serif;color:var(--ink);white-space:nowrap}
+.open{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--olive);text-decoration:none}
+.nav2{display:flex;gap:10px}
+.nav2 .neu{width:48px;padding:0}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.quote{padding:28px;display:flex;flex-direction:column;gap:18px;min-height:220px;margin:0}
+.quote .q{font:500 18px/1.45 'Wix Madefor Display',sans-serif;color:var(--faint);border:1.5px dashed var(--line);border-radius:16px;padding:18px;flex:1;margin:0}
+.quote .who{display:flex;align-items:center;gap:12px}
+.quote .who .avatar{width:46px;border-radius:50%;font-size:9px}
+.total{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:40px}
+.total .hero-num{padding:40px;background:linear-gradient(140deg,light-dark(rgba(183,163,234,.4),rgba(183,163,234,.16)),light-dark(rgba(127,140,76,.22),rgba(127,140,76,.12)))}
+.hero-num .big{font-size:clamp(64px,10vw,128px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpis div{display:flex;flex-direction:column}.kpis b{font:700 22px 'Wix Madefor Display',sans-serif;white-space:nowrap}.kpis span{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.total{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.top{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:26px}
+.embed-on .top{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.top .card{flex:none}
+.rank{position:absolute;right:10px;top:10px;z-index:2;font:700 15px 'Wix Madefor Display',sans-serif;background:var(--dark);color:var(--darkink);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.note{font-size:13px;color:var(--faint);margin-top:14px}
+.cta{padding:clamp(36px,6vw,72px);text-align:center;display:grid;justify-items:center;gap:18px}
+footer{padding:30px 0 50px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.layer,.orb{transform:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"><div class="orb o1" data-speed=".12"></div><div class="orb o2" data-speed="-.08"></div><div class="orb o3" data-speed=".18"></div><div class="orb o4" data-speed="-.14"></div></div>
+
+<nav><div class="wrap"><div class="bar glass">
+  <span class="logo">REDYZ</span>
+  <div class="links"><a href="#equipo">Equipo</a><a href="#paquetes">Paquetes</a><a href="#resultados">Resultados</a></div>
+  <a class="neu solid" href="https://wa.me/573105085540?text=Hola%20Redyz%2C%20quiero%20saber%20de%20los%20paquetes%20de%20contenido" target="_blank" rel="noopener">Hablemos</a>
+</div></div></nav>
+
+<header class="wrap hero">
+  <div>
+    <p class="tag">Laboratorio creativo y estratégico · Medellín</p>
+    <h1 style="margin-top:14px">Contenido que se ve, <span>se siente y vende.</span></h1>
+    <p class="lead">Creamos, grabamos y editamos el contenido de tu marca con estrategia detrás de cada pieza. Elige el nivel de producción que tu negocio necesita hoy.</p>
+    <div class="actions">
+      <a class="neu solid" href="#paquetes">Ver paquetes</a>
+      <a class="neu" href="#resultados">Ver resultados</a>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="layer ring" data-depth="-.25"></div>
+    <div class="layer dot" data-depth=".4"></div>
+    <div class="layer photo glass" data-depth=".08">Espacio para foto principal<br>(tú o el equipo grabando)</div>
+    <div class="layer chip glass c2" data-depth=".3"><b>Casi 4M</b><small>visualizaciones en TikTok</small></div>
+    <div class="layer chip glass c1" data-depth=".22"><b>3M</b><small>en un solo video para LookMe</small></div>
+    <div class="layer chip glass c3" data-depth=".38"><b>+6 años</b><small>en el mundo creativo</small></div>
+  </div>
+</header>
+
+<section class="band" id="equipo"><div class="wrap">
+  <p class="tag">Quiénes somos</p>
+  <h2 style="margin-top:10px">Un equipo pequeño, con mirada de estudio</h2>
+  <div class="bento">
+    <div class="cell glass s8">
+      <div class="me">
+        <div class="avatar">Tu foto</div>
+        <div>
+          <h3>Marypaz Jaramillo</h3>
+          <p class="muted" style="margin-top:4px">Fundadora y directora creativa</p>
+          <p style="margin-top:12px">Diseñadora gráfica en formación, con más de 6 años creando contenido, campañas y piezas para marcas de belleza, estética y comercio en Medellín. En Redyz cada video arranca con una estrategia: qué decir, a quién y para qué.</p>
+        </div>
+      </div>
+      <div class="team" id="team"></div>
+    </div>
+    <div class="cell glass s4" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+      <p class="tag">Cómo trabajamos</p>
+      <div style="display:grid;gap:14px">
+        <div><h3>Estrategia</h3><p class="muted">Calendario, guiones y objetivos de cada mes.</p></div>
+        <div><h3>Grabación</h3><p class="muted">Vamos a tu negocio, con equipos propios.</p></div>
+        <div><h3>Edición</h3><p class="muted">Ritmo, subtítulos y estilo gráfico de tu marca.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="brands" aria-label="Marcas con las que hemos trabajado"><div class="track" id="track"></div></div>
+</div></section>
+
+<section class="band" id="paquetes"><div class="wrap">
+  <p class="tag">Paquetes de contenido</p>
+  <h2 style="margin-top:10px">Tres formas de producir, un mismo cuidado</h2>
+  <p class="lead">Mira lo que hicimos en cada nivel, cómo le fue y cuánto cuesta. Todos los paquetes son mensuales.</p>
+  <div class="tabs" role="tablist">
+    <button class="neu" role="tab" id="t-organico" aria-controls="organico" aria-selected="true">Contenido orgánico</button>
+    <button class="neu" role="tab" id="t-semi" aria-controls="semi" aria-selected="false">Semi profesional</button>
+    <button class="neu" role="tab" id="t-pro" aria-controls="pro" aria-selected="false">Profesional</button>
+  </div>
+  <div id="panels"></div>
+</div></section>
+
+<section class="band" id="resultados"><div class="wrap">
+  <p class="tag">Resultados</p>
+  <h2 style="margin-top:10px">Lo que más ha movido nuestro contenido</h2>
+  <div class="total">
+    <div class="glass hero-num">
+      <p class="muted">Suma de visualizaciones de los contenidos que hemos producido</p>
+      <div class="big" style="margin-top:8px">Casi 4M</div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="glass cell" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <h3>Cómo elegimos el top 10</h3>
+      <p class="muted">Ordenamos cada pieza por visualizaciones y por interacción: me gusta, comentarios, compartidos y guardados. Las que más conversación generaron suben al ranking.</p>
+      <p class="note" style="margin:0">Cifras públicas leídas el 29 de noviembre de 2026. Instagram no muestra vistas públicas, por eso el ranking se basa en TikTok.</p>
+    </div>
+  </div>
+  <div class="top" id="top"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="glass cta">
+    <h2>¿Qué nivel necesita tu marca?</h2>
+    <p class="lead" style="margin:0">Cuéntanos de tu negocio y te recomendamos el paquete que tiene sentido hoy. Sin compromiso.</p>
+    <a class="neu solid" href="https://wa.me/573105085540?text=Hola%20Redyz%2C%20quiero%20una%20asesor%C3%ADa%20para%20elegir%20paquete" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <p class="note" style="margin:0">WhatsApp 310 508 5540</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span class="logo">REDYZ</span><span>By Marypaz Cadavid · Laboratorio creativo y estratégico</span></div></footer>
+
+<script>
+{
+/* ====== DATOS: equipo, logos, testimonios y métricas ====== */
+const TEAM=[{name:'Nombre',role:'Rol en el equipo',photo:''},{name:'Nombre',role:'Rol en el equipo',photo:''}];
+const BRANDS=['LookMe Studio','SM Sara Lash','SM Lash Academy','SM Tienda Lash','Zona Digital','Kathe Vásquez Studio','Queen Insumos','Castillo Rosado','Force Company','Importadora Sofimar','Centro Estético Isabela Ruiz','VM Lash','Barbie Lash'].map(n=>({name:n,logo:''}));
+const PLANS={
+ organico:[
+  {name:'Mini',price:790000,items:['4 piezas de contenido entre videos y carruseles','3 historias diarias de lunes a viernes']},
+  {name:'Clásico',price:990000,hot:true,items:['8 piezas de contenido entre videos y carruseles','3 historias diarias de lunes a viernes']},
+  {name:'Pro',price:1300000,items:['12 piezas de contenido entre videos y carruseles','3 historias diarias de lunes a viernes']}],
+ semi:[
+  {name:'Básico',price:1100000,items:['8 piezas de contenido al mes','8 historias','Hasta 4 h de grabación','Estrategia, planeación y guiones','Dirección creativa y edición','Domicilio gratis']},
+  {name:'Ideal',price:1500000,hot:true,items:['12 piezas de contenido al mes','10 historias','Hasta 6 h de grabación','Estrategia, planeación y guiones','Dirección creativa y edición','Domicilio gratis']}],
+ pro:[
+  {name:'Profesional',price:2150000,items:['16 piezas de contenido al mes','15 historias','Hasta 9 h de grabación','Estrategia, planeación y guiones','Dirección creativa y edición','Domicilio gratis']},
+  {name:'Imparable',price:2800000,hot:true,items:['20 piezas de contenido al mes','20 historias','Hasta 12 h de grabación','Estrategia, planeación y guiones','Dirección creativa y edición','Domicilio gratis']}]};
+const INFO={
+ organico:{title:'Contenido orgánico',text:'Ideal para empresas que ya cuentan con clientes y desean promocionar sus productos de forma constante y orgánica. Producción sencilla, ágil y cercana.'},
+ semi:{title:'Semi profesional',text:'Para marcas que quieren dar un salto: contenido con guion, dirección creativa y una edición más cuidada, sin perder la frescura de las redes.'},
+ pro:{title:'Profesional',text:'Producción completa para marcas que quieren dominar sus redes: más piezas, más horas de grabación y piezas de mayor desarrollo creativo.'}};
+const TESTIMONIOS=[{brand:'Zona Digital',text:'',person:''},{brand:'Force Company',text:'',person:''},{brand:'SM Tienda Lash',text:'',person:''}];
+/* p: plataforma · v: vistas · l: me gusta · c: comentarios · s: compartidos · g: guardados (leídos el 29 nov 2026) */
+const CONTENT=[{"k":"ZSsPh1JnW","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7600203227002391828","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7600203227002391828","v":3000000,"l":184000,"c":267,"s":1978,"g":3810,"date":"2026-01-28","caption":"Miradas que no pasan desapercibidas","cat":"","top":true},{"k":"ZSsPheYng","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7600605500819901717","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7600605500819901717","v":533800,"l":25900,"c":20,"s":253,"g":464,"date":"2026-01-29","caption":"El detrás de cámaras que tanto estaban esperando","cat":"","top":true},{"k":"ZSsPh8cRg","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7621739322919718165","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7621739322919718165","v":51100,"l":1290,"c":32,"s":104,"g":320,"date":"2026-03-27","caption":"Más que ponerte pestañas pelo a pelo, es regalarte un momento de descanso","cat":"","top":true},{"k":"ZSsPhrVy3","p":"tiktok","client":"SM Sara Lash","h":"sarazapata.sm","id":"7676621733251632402","photo":false,"url":"https://www.tiktok.com/@sarazapata.sm/video/7676621733251632402","v":40800,"l":1340,"c":6,"s":17,"g":60,"date":"2026-08-21","caption":"Así lo vivimos. Gracias a todos por hacerlo posible","cat":"","top":true},{"k":"ZSsProhDH","p":"tiktok","client":"SM Sara Lash","h":"sarazapata.sm","id":"7676174177778470151","photo":false,"url":"https://www.tiktok.com/@sarazapata.sm/video/7676174177778470151","v":57600,"l":1789,"c":11,"s":40,"g":49,"date":"2026-08-20","caption":"Y tú… ¿quieres ser nuestra princesa?","cat":"","top":true},{"k":"ZSsPhjamv","p":"tiktok","client":"SM Tienda Lash","h":"sm_tiendalash","id":"7479085108557827334","photo":false,"url":"https://www.tiktok.com/@sm_tiendalash/video/7479085108557827334","v":28100,"l":605,"c":4,"s":9,"g":34,"date":"2025-03-07","caption":"¡Atención, chicas! No se crean todo lo que digo en este video","cat":"organico","top":false},{"k":"ZSsPrwayh","p":"tiktok","client":"SM Tienda Lash","h":"sm_tiendalash","id":"7517303765091798277","photo":false,"url":"https://www.tiktok.com/@sm_tiendalash/video/7517303765091798277","v":137300,"l":2249,"c":76,"s":197,"g":792,"date":"2025-06-18","caption":"Tenemos gran variedad en referencias de colores","cat":"organico","top":false},{"k":"ZSsPrw8ac","p":"tiktok","client":"SM Tienda Lash","h":"sm_tiendalash","id":"7524762117862411525","photo":false,"url":"https://www.tiktok.com/@sm_tiendalash/video/7524762117862411525","v":20400,"l":252,"c":3,"s":28,"g":78,"date":"2025-07-08","caption":"¡Hidratar tus lentes no es opcional!","cat":"organico","top":false},{"k":"ZSsPhpjsd","p":"tiktok","client":"Force Company","h":"force.company.col","id":"7580485845975665940","photo":false,"url":"https://www.tiktok.com/@force.company.col/video/7580485845975665940","v":4207,"l":17,"c":9,"s":24,"g":12,"date":"2025-12-05","caption":"Lleva tu entretenimiento al siguiente nivel","cat":"organico","top":false},{"k":"ZSsPhHXAt","p":"tiktok","client":"Force Company","h":"force.company.col","id":"7707328274350771464","photo":false,"url":"https://www.tiktok.com/@force.company.col/video/7707328274350771464","v":226,"l":2,"c":0,"s":1,"g":0,"date":"2026-11-12","caption":"Contenido para Force Company","cat":"organico","top":false},{"k":"ZSsPhAXco","p":"tiktok","client":"Force Company","h":"force.company.col","id":"7706996025885494536","photo":false,"url":"https://www.tiktok.com/@force.company.col/video/7706996025885494536","v":199,"l":5,"c":0,"s":1,"g":0,"date":"2026-11-11","caption":"Contenido para Force Company","cat":"organico","top":false},{"k":"ZSsPhVPnx","p":"tiktok","client":"Importadora Sofimar","h":"importadora.sofimar","id":"7561071316833422604","photo":false,"url":"https://www.tiktok.com/@importadora.sofimar/video/7561071316833422604","v":284,"l":15,"c":0,"s":1,"g":1,"date":"2025-10-14","caption":"¿Quieres dejar de tener meses flojos en ventas?","cat":"organico","top":false},{"k":"ZSsPhgv7M","p":"tiktok","client":"Importadora Sofimar","h":"importadora.sofimar","id":"7561873803798646036","photo":false,"url":"https://www.tiktok.com/@importadora.sofimar/video/7561873803798646036","v":394,"l":21,"c":0,"s":2,"g":4,"date":"2025-10-16","caption":"Si lo que quieres es mover mercancía rápido","cat":"organico","top":false},{"k":"ZSsPha6hD","p":"tiktok","client":"Importadora Sofimar","h":"importadora.sofimar","id":"7562278874340461844","photo":false,"url":"https://www.tiktok.com/@importadora.sofimar/video/7562278874340461844","v":163,"l":13,"c":0,"s":1,"g":3,"date":"2025-10-17","caption":"Las hebillas más hermosas están en Sofimar","cat":"organico","top":false},{"k":"ZSsPhoph8","p":"tiktok","client":"Importadora Sofimar","h":"importadora.sofimar","id":"7570043552168758549","photo":false,"url":"https://www.tiktok.com/@importadora.sofimar/video/7570043552168758549","v":309,"l":17,"c":0,"s":2,"g":0,"date":"2025-11-07","caption":"Ven y conoce todo lo que tenemos para ti","cat":"organico","top":false},{"k":"DeFY7RPvLp1","p":"instagram","client":"Queen Insumos","h":"queeninsumosoficial","id":"DeFY7RPvLp1","url":"https://www.instagram.com/reel/DeFY7RPvLp1/","v":null,"l":52,"c":0,"s":null,"g":null,"date":"2026-10-04","caption":"¡Llegar a nuestro stand en ExpoNails Medellín es muy fácil!","cat":"organico","top":false},{"k":"ZSsPk1axR","p":"tiktok","client":"Importadora Sofimar","h":"importadora.sofimar","id":"7571956032960843029","photo":false,"url":"https://www.tiktok.com/@importadora.sofimar/video/7571956032960843029","v":803,"l":50,"c":1,"s":2,"g":3,"date":"2025-11-12","caption":"El secreto para un cabello más saludable y brillante","cat":"organico","top":false},{"k":"DbrPyMYRprT","p":"instagram","client":"Barbie Lash","h":"barbielash.estefaniamolina","id":"DbrPyMYRprT","url":"https://www.instagram.com/reel/DbrPyMYRprT/","v":null,"l":61,"c":0,"s":null,"g":null,"date":"2026-08-05","caption":"¡Les traemos un unboxing muy especial!","cat":"semi","top":false},{"k":"Da8MctivMzY","p":"instagram","client":"SM Sara Lash","h":"sm_saralash","id":"Da8MctivMzY","url":"https://www.instagram.com/reel/Da8MctivMzY/","v":null,"l":707,"c":36,"s":null,"g":null,"date":"2026-07-18","caption":"Lo que parecía el final… solo estaba escribiendo el comienzo","cat":"semi","top":false},{"k":"DYfD9B-u2Rs","p":"instagram","client":"Zona Digital","h":"zonadigital.tienda","id":"DYfD9B-u2Rs","url":"https://www.instagram.com/reel/DYfD9B-u2Rs/","v":null,"l":11,"c":0,"s":null,"g":null,"date":"2026-05-18","caption":"Escucha tu música con estilo y un toque vintage","cat":"semi","top":false},{"k":"ZSsPh9X6p","p":"tiktok","client":"SM Tienda Lash","h":"sm_tiendalash","id":"7535884445358820614","photo":false,"url":"https://www.tiktok.com/@sm_tiendalash/video/7535884445358820614","v":35200,"l":782,"c":9,"s":43,"g":166,"date":"2025-08-07","caption":"Ahora puedes probarte las pestañas pelo a pelo antes de comprarlas","cat":"semi","top":false},{"k":"ZSsPhse64","p":"tiktok","client":"SM Tienda Lash","h":"sm_tiendalash","id":"7611157879223078152","photo":false,"url":"https://www.tiktok.com/@sm_tiendalash/video/7611157879223078152","v":2518,"l":20,"c":0,"s":2,"g":5,"date":"2026-02-26","caption":"La tentación de todas: pestañas enteras","cat":"semi","top":false},{"k":"ZSsPhHCyo","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7710339292094156052","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7710339292094156052","v":6857,"l":362,"c":0,"s":8,"g":26,"date":"2026-11-20","caption":"Tu pestaña tiene algo que decirte…","cat":"semi","top":false},{"k":"ZSsPh9vMb","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7630608494810402068","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7630608494810402068","v":73800,"l":6932,"c":5,"s":356,"g":2140,"date":"2026-04-19","caption":"En LookMe Academy te enseño desde cero hasta nivel profesional","cat":"semi","top":false},{"k":"ZSsPhsVTJ","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7621739322919718165","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7621739322919718165","v":51100,"l":1290,"c":32,"s":104,"g":320,"date":"2026-03-27","caption":"Más que ponerte pestañas pelo a pelo, es regalarte un momento de descanso","cat":"semi","top":false},{"k":"ZSsPhQ5Ta","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7633504524908481812","photo":true,"url":"https://www.tiktok.com/@lookme_studio/photo/7633504524908481812","v":null,"l":21,"c":0,"s":1,"g":1,"date":"2026-04-27","caption":"Tu crecimiento en la belleza comienza aquí · LookMe Academy","cat":"semi","top":false},{"k":"ZSsPhQEoG","p":"tiktok","client":"LookMe Studio","h":"lookme_studio","id":"7604255891868683541","photo":false,"url":"https://www.tiktok.com/@lookme_studio/video/7604255891868683541","v":4749,"l":650,"c":6,"s":12,"g":27,"date":"2026-02-07","caption":"Qué hacer en Medellín: miradores y una cita de belleza","cat":"semi","top":false},{"k":"ZSsPh7ubn","p":"tiktok","client":"Force Company","h":"force.company.col","id":"7570040794434800916","photo":false,"url":"https://www.tiktok.com/@force.company.col/video/7570040794434800916","v":218,"l":7,"c":2,"s":1,"g":3,"date":"2025-11-07","caption":"Parlante con sonido potente, luces LED y micrófono","cat":"semi","top":false},{"k":"DgSsi44hD8i","p":"instagram","client":"LookMe Studio","h":"lookme__studio","id":"DgSsi44hD8i","url":"https://www.instagram.com/reel/DgSsi44hD8i/","v":null,"l":6,"c":0,"s":null,"g":null,"date":"2026-11-28","caption":"¡Les presentamos a Leidy!","cat":"semi","top":false},{"k":"Dfu27cGOW5x","p":"instagram","client":"LookMe Studio","h":"lookme__studio","id":"Dfu27cGOW5x","url":"https://www.instagram.com/reel/Dfu27cGOW5x/","v":null,"l":28,"c":0,"s":null,"g":null,"date":"2026-11-14","caption":"Mi primer curso de pestañas lo pagué a crédito con Addi","cat":"semi","top":false},{"k":"DdXY4y8uuhw","p":"instagram","client":"@m_nu1428","h":"m_nu1428","id":"DdXY4y8uuhw","url":"https://www.instagram.com/reel/DdXY4y8uuhw/","v":null,"l":274,"c":4,"s":null,"g":null,"date":"2026-09-16","caption":"Él no planeó nada… pero al menos supo cómo distraerla","cat":"semi","top":false},{"k":"Df7st-8qTIE","p":"instagram","client":"Kathe Vásquez Studio","h":"kathevasquez_studio","id":"Df7st-8qTIE","url":"https://www.instagram.com/reel/Df7st-8qTIE/","v":null,"l":null,"c":null,"s":null,"g":null,"date":"2026-11-19","caption":"¿Sabes quiénes están detrás de tus pestañas y tus uñas?","cat":"semi","top":false},{"k":"DgRJfkuOwE2","p":"instagram","client":"Kathe Vásquez Studio","h":"kathevasquez_studio","id":"DgRJfkuOwE2","url":"https://www.instagram.com/reel/DgRJfkuOwE2/","v":null,"l":null,"c":null,"s":null,"g":null,"date":"2026-11-27","caption":"Esta Navidad mereces llegar divina a cada celebración","cat":"semi","top":false},{"k":"ZSsPhExcT","p":"tiktok","client":"Force Company","h":"force.company.col","id":"7570014679624469781","photo":false,"url":"https://www.tiktok.com/@force.company.col/video/7570014679624469781","v":265,"l":17,"c":1,"s":3,"g":3,"date":"2025-11-07","caption":"Si buscás un proveedor confiable para tu negocio, acá estamos","cat":"pro","top":false},{"k":"Ddq9bo-R4-c","p":"instagram","client":"LookMe Studio","h":"lookme__studio","id":"Ddq9bo-R4-c","url":"https://www.instagram.com/reel/Ddq9bo-R4-c/","v":null,"l":53,"c":8,"s":null,"g":null,"date":"2026-09-23","caption":"Dicen que la mirada de una diosa guarda un secreto…","cat":"pro","top":false},{"k":"DZsEXM8ucWv","p":"instagram","client":"LookMe Studio","h":"lookme__studio","id":"DZsEXM8ucWv","url":"https://www.instagram.com/reel/DZsEXM8ucWv/","v":null,"l":23,"c":4,"s":null,"g":null,"date":"2026-06-17","caption":"Hoy les comparto un poco de esta experiencia increíble","cat":"pro","top":false},{"k":"DYGAq5NgOg-","p":"instagram","client":"SM Sara Lash","h":"sm_zapataa","id":"DYGAq5NgOg-","url":"https://www.instagram.com/reel/DYGAq5NgOg-/","v":null,"l":531,"c":33,"s":null,"g":null,"date":"2026-05-08","caption":"Increíble mis bodys","cat":"pro","top":false}];
+
+/* ====== RENDER ====== */
+const EMBED=/github\.io$|netlify\.app$|vercel\.app$/.test(location.hostname)||/[?&]embed=1/.test(location.search);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cop=n=>'$'+n.toLocaleString('es-CO');
+const num=n=>n==null?'—':n>=1e6?(n/1e6).toFixed(1).replace('.',',').replace(',0','')+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+'K':String(n);
+const tint=['rgba(127,140,76,.55)','rgba(183,163,234,.6)','rgba(242,211,91,.6)'];
+const wa=t=>'https://wa.me/573105085540?text='+encodeURIComponent('Hola Redyz, me interesa el paquete '+t);
+const img=(src,alt,fb)=>src?`<img src="${esc(src)}" alt="${esc(alt)}">`:fb;
+const play='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#1d1e1a"/></svg>';
+const src=it=>it.p==='tiktok'?(it.photo?`https://www.tiktok.com/embed/v2/${it.id}`:`https://www.tiktok.com/player/v1/${it.id}?description=0&music_info=0&rel=0`):`https://www.instagram.com/reel/${it.id}/embed/`;
+const card=(it,i,rank)=>{const tt=it.p==='tiktok'?(it.photo?'TikTok · carrusel':'TikTok'):'Reel';
+ const st=[[it.v,'vistas'],[it.l,'me gusta'],[it.c,'coment.'],[it.g,'guardados']].filter(x=>x[0]!=null);
+ const r=rank?`<span class="rank">${rank}</span>`:'';
+ const media=EMBED?`<div class="poster embed ${it.p}">${r}<iframe src="${esc(src(it))}" loading="lazy" title="${esc(tt+' de '+it.client)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe></div>`
+  :`<a class="poster" href="${esc(it.url)}" target="_blank" rel="noopener" style="background:linear-gradient(160deg,${tint[i%3]},${tint[(i+1)%3]})" aria-label="Ver ${tt} de ${esc(it.client)} en una pestaña nueva"><span class="pf">${tt}</span>${r}<span class="play">${play}</span><span class="cap">${esc(it.caption)}</span></a>`;
+ return `<article class="card glass">${media}<div class="meta"><strong>${esc(it.client)}</strong><small class="muted" style="display:block;font-size:12px">${tt} · ${esc(it.date.split('-').reverse().join('/'))}</small>
+  <div class="stats" style="grid-template-columns:repeat(${Math.max(st.length,1)},minmax(0,1fr))">${st.length?st.map(x=>`<div><b>${num(x[0])}</b>${x[1]}</div>`).join(''):'<div>La cuenta oculta sus métricas</div>'}</div>
+  ${EMBED?`<a class="open" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir en ${it.p==='tiktok'?'TikTok':'Instagram'} ↗</a>`:''}</div></article>`};
+if(EMBED)document.body.classList.add('embed-on');
+document.getElementById('team').innerHTML=TEAM.map(m=>`<div class="member"><div class="avatar">${img(m.photo,m.name,'Foto')}</div><div><strong>${esc(m.name)}</strong><small>${esc(m.role)}</small></div></div>`).join('');
+const bl=BRANDS.map(x=>`<div class="brand glass">${img(x.logo,x.name,esc(x.name))}</div>`).join('');
+document.getElementById('track').innerHTML=bl+bl;
+document.getElementById('panels').innerHTML=Object.keys(PLANS).map((k,pi)=>{const list=CONTENT.filter(x=>x.cat===k);
+ return `<div class="panel" id="${k}" role="tabpanel" aria-labelledby="t-${k}" ${pi?'hidden':''}>
+ <h3 style="font-size:28px">${INFO[k].title}</h3><p class="lead">${INFO[k].text}</p>
+ <div class="plans">${PLANS[k].map(p=>`<div class="plan glass ${p.hot?'hot':''}">${p.hot?'<span class="pill">Más elegido</span>':''}<h3>${p.name}</h3><div class="price">${cop(p.price)} <span>/ mes</span></div><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="neu" href="${wa(INFO[k].title+' '+p.name)}" target="_blank" rel="noopener">Quiero el ${p.name}</a></div>`).join('')}</div>
+ <div class="sub"><h3>Lo que hemos hecho · ${list.length} piezas</h3><div class="nav2"><button class="neu" data-dir="-1" data-for="r-${k}" aria-label="Anterior">‹</button><button class="neu" data-dir="1" data-for="r-${k}" aria-label="Siguiente">›</button></div></div>
+ <div class="reel" id="r-${k}" tabindex="0">${list.map((it,i)=>card(it,i)).join('')}</div>
+ ${k==='organico'?`<div class="sub"><h3>Lo que dicen nuestros clientes</h3></div><div class="quotes">${TESTIMONIOS.map(t=>`<figure class="quote glass"><blockquote class="q">${t.text?esc(t.text):'Espacio para el testimonio de '+esc(t.brand)}</blockquote><figcaption class="who"><div class="avatar">Logo</div><div><strong>${esc(t.brand)}</strong><small class="muted" style="display:block">${esc(t.person||'Cliente')}</small></div></figcaption></figure>`).join('')}</div>`:''}
+ </div>`}).join('');
+/* top 10: puntaje = vistas + 10 × (me gusta + 2·comentarios + 3·compartidos + 2·guardados), sin repetidos */
+const score=x=>(x.v||0)+((x.l||0)+2*(x.c||0)+3*(x.s||0)+2*(x.g||0))*10;
+const seen=new Set();
+const ranked=[...CONTENT].filter(x=>x.v!=null).sort((a,b)=>score(b)-score(a)).filter(x=>!seen.has(x.id)&&seen.add(x.id)).slice(0,10);
+document.getElementById('top').innerHTML=ranked.map((it,i)=>card(it,i,i+1)).join('');
+const uniq=[...new Map(CONTENT.map(x=>[x.id,x])).values()];
+const sum=f=>uniq.reduce((a,x)=>a+(x[f]||0),0);
+document.getElementById('kpis').innerHTML=[[sum('v'),'vistas en TikTok'],[sum('l'),'me gusta'],[sum('g'),'guardados'],[sum('s'),'compartidos']].map(([v,t])=>`<div><b>${v.toLocaleString('es-CO')}</b><span>${t}</span></div>`).join('');
+/* pestañas y carruseles */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n)}})});
+const step=()=>EMBED?306:246;
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-dir]');if(!btn)return;document.getElementById(btn.dataset.for).scrollBy({left:+btn.dataset.dir*step()*2,behavior:'smooth'})});
+document.querySelectorAll('.reel').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')r.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')r.scrollBy({left:-step(),behavior:'smooth'})}));
+/* parallax */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){const layers=[...document.querySelectorAll('[data-depth]')],orbs=[...document.querySelectorAll('[data-speed]')];let mx=0,my=0,tick=false;
+ const paint=()=>{const y=scrollY;layers.forEach(l=>{const d=+l.dataset.depth;l.style.transform=`translate3d(${mx*d*40}px,${-y*d*.6+my*d*40}px,0)`});orbs.forEach(o=>{o.style.transform=`translate3d(0,${y*+o.dataset.speed}px,0)`});tick=false};
+ const req=()=>{if(!tick){tick=true;requestAnimationFrame(paint)}};
+ addEventListener('scroll',req,{passive:true});
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});paint()}
+}
+</script>
+</body>
+</html>
