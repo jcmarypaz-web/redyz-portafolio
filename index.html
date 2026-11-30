@@ -127,7 +127,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .quote .q{font:500 18px/1.45 Unbounded,sans-serif;color:var(--faint);border:1.5px dashed var(--line);border-radius:16px;padding:18px;flex:1;margin:0}
 .quote .who{display:flex;align-items:center;gap:12px}
 .quote .who .avatar{width:46px;border-radius:50%;font-size:9px}
-.total{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:40px}
+.total{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px}
 .total .hero-num{padding:40px;background:linear-gradient(140deg,light-dark(rgba(183,163,234,.4),rgba(183,163,234,.16)),light-dark(rgba(127,140,76,.22),rgba(127,140,76,.12)))}
 .hero-num .big{font-size:clamp(44px,6.2vw,84px)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:24px}
@@ -181,6 +181,28 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .ads-list span{font-size:14px;color:var(--soft)}
 .ads-list .ad-main{background:linear-gradient(150deg,#2a2b24,#3d3560 75%,#7f6fc4);color:#f8f8f4;box-shadow:0 24px 48px -24px rgba(40,30,90,.6)}
 .ads-list .ad-main b{font-size:26px}.ads-list .ad-main span{color:rgba(248,248,244,.78)}
+.pyr-title{margin-top:56px;text-align:center;font-size:clamp(22px,2.6vw,30px)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:28px}
+.prow{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;width:100%}
+.pcard{flex:0 1 var(--w);padding:10px;border-radius:26px;display:flex;flex-direction:column;gap:10px;animation:float 7s ease-in-out infinite;animation-delay:calc(var(--i) * -.8s)}
+.r1 .pcard{--w:330px}.r2 .pcard{--w:280px}.r3 .pcard{--w:240px}.r4 .pcard{--w:210px}
+.pstats{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:2px 6px 0}
+.pstats div{display:flex;flex-direction:column}
+.pstats span{font-size:12px;color:var(--soft)}
+.pv{font:800 30px Unbounded,sans-serif;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.r1 .pv{font-size:46px}.r2 .pv{font-size:36px}.r4 .pv{font-size:24px}
+.pr{align-items:flex-end;text-align:right}.pr b{font:700 16px Unbounded,sans-serif;white-space:nowrap}
+.r1 .pr b{font-size:20px}
+.pwho{font:600 14px Unbounded,sans-serif;padding:0 6px 6px}
+.pyr-note{text-align:center;max-width:70ch;margin:34px auto 0}
+@media(max-width:700px){.pyr{gap:12px}.prow{flex-wrap:nowrap;gap:8px}.pcard{padding:6px;gap:6px;border-radius:18px;min-width:0}
+.r1 .pcard{--w:72%}.r2 .pcard{--w:48%}.r3 .pcard{--w:32%}.r4 .pcard{--w:24%}
+.pcard .poster{border-radius:12px}.pcard .pf,.pcard .cap,.pcard .play{display:none}
+.r3 .rank,.r4 .rank{width:24px;height:24px;font-size:11px;right:5px;top:5px}
+.pstats{flex-direction:column;align-items:flex-start;gap:4px;padding:0 4px}.pr{align-items:flex-start;text-align:left}
+.r1 .pv{font-size:36px}.r2 .pv{font-size:26px}.r3 .pv{font-size:18px}.r4 .pv{font-size:14px}
+.r3 .pr b,.r4 .pr b{font-size:12px}.pstats span{font-size:10px}
+.r3 .pwho,.r4 .pwho{display:none}.r4 .pr{display:none}.pwho{font-size:12px;padding:0 4px 4px}}
 .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .tier{display:grid;gap:22px;margin-top:22px}
 .tier1{grid-template-columns:minmax(0,1fr)}
@@ -214,7 +236,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .cta{padding:clamp(36px,6vw,72px);text-align:center;display:grid;justify-items:center;gap:18px}
 footer{padding:30px 0 50px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){.track,.ritem,.panel{animation:none}.layer,.orb{transform:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.track,.ritem,.pcard,.panel{animation:none}.layer,.orb{transform:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -239,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="stage" aria-hidden="true">
     <div class="layer ring" data-depth="-.25"></div>
     <div class="layer dot" data-depth=".4"></div>
-    <div class="layer photo glass" data-depth=".08">Espacio para foto principal<br>(tú o el equipo grabando)</div>
+    <div class="layer photo glass" data-depth=".08"><img src="marypaz.jpg" alt="Marypaz Cadavid, fundadora de Redyz, con bata blanca y gafas holográficas" style="object-position:50% 12%"></div>
     <div class="layer chip glass c2" data-depth=".3"><b>+3M</b><small>visualizaciones en TikTok</small></div>
     <div class="layer chip glass c1" data-depth=".22"><b>3M</b><small>en un solo video para LookMe</small></div>
     <div class="layer chip glass c3" data-depth=".38"><b>3 años</b><small>en la industria creativa</small></div>
@@ -308,13 +330,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="big" style="margin-top:8px">Más de 3M</div>
       <div class="kpis" id="kpis"></div>
     </div>
-    <div class="glass cell" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
-      <h3>Cómo elegimos el top 10</h3>
-      <p class="muted">Ordenamos cada pieza por visualizaciones y por interacción: me gusta, comentarios, compartidos y guardados. Las que más conversación generaron suben al ranking.</p>
-      <p class="note" style="margin:0">Cifras públicas leídas el 29 de noviembre de 2026. Instagram no muestra vistas públicas, por eso el ranking se basa en TikTok.</p>
-    </div>
   </div>
+  <h3 class="pyr-title">Top 10 de nuestros contenidos</h3>
   <div id="top"></div>
+  <p class="note pyr-note">Cómo elegimos el top 10: por vistas e interacción (me gusta, comentarios, compartidos y guardados) en TikTok. Cifras públicas al 29 de noviembre de 2026; Instagram no muestra vistas públicas.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -402,10 +421,9 @@ const ranked=[...CONTENT].filter(x=>x.v!=null).sort((a,b)=>score(b)-score(a)).fi
 const react=x=>(x.l||0)+(x.c||0)+(x.s||0)+(x.g||0);
 const full=n=>n.toLocaleString('es-CO');
 const media=(it,i,rank)=>{const tt=it.p==='tiktok'?'TikTok':'Reel';return EMBED?`<div class="poster embed ${it.p}"><span class="rank">${rank}</span><iframe src="${esc(src(it))}" loading="lazy" title="${esc(tt+' de '+it.client)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe></div>`:`<a class="poster" href="${esc(it.url)}" target="_blank" rel="noopener" style="background:linear-gradient(160deg,${tint[i%3]},${tint[(i+1)%3]})" aria-label="Ver ${tt} de ${esc(it.client)}"><span class="pf">${tt}</span><span class="rank">${rank}</span><span class="play">${play}</span><span class="cap">${esc(it.caption)}</span></a>`};
-const ritem=(it,i)=>`<article class="ritem glass" style="--i:${i}">${media(it,i,i+1)}<div><div class="rpos">Puesto ${i+1}</div><div class="rviews" title="${full(it.v)} vistas">${num(it.v)}</div><div class="rlabel">vistas</div>
- <div class="rreact"><b>${num(react(it))}</b> reacciones</div><div class="rbreak"><span>${num(it.l)} me gusta</span><span>${num(it.c)} comentarios</span><span>${num(it.s)} compartidos</span><span>${num(it.g)} guardados</span></div>
- <div class="rwho">${esc(it.client)}<small>${esc(it.caption)} · ${esc(it.date.split('-').reverse().join('/'))}</small></div><a class="open" href="${esc(it.url)}" target="_blank" rel="noopener">Ver en TikTok ↗</a></div></article>`;
-document.getElementById('top').innerHTML=`<div class="tier tier1">${ranked.slice(0,1).map((it,i)=>ritem(it,i)).join('')}</div><div class="tier tier2">${ranked.slice(1,3).map((it,i)=>ritem(it,i+1)).join('')}</div><div class="tier tier3">${ranked.slice(3).map((it,i)=>ritem(it,i+3)).join('')}</div>`;
+const pcard=(it,i)=>`<article class="pcard glass" style="--i:${i}">${media(it,i,i+1)}<div class="pstats"><div><b class="pv" title="${full(it.v)} vistas">${num(it.v)}</b><span>vistas</span></div><div class="pr"><b>${num(react(it))}</b><span>reacciones</span></div></div><div class="pwho">${esc(it.client)}</div></article>`;
+const rows=[[0,1],[1,3],[3,6],[6,10]];
+document.getElementById('top').innerHTML=`<div class="pyr">${rows.map(([a,b],r)=>`<div class="prow r${r+1}">${ranked.slice(a,b).map((it,j)=>pcard(it,a+j)).join('')}</div>`).join('')}</div>`;
 const uniq=[...new Map(CONTENT.map(x=>[x.id,x])).values()];
 const sum=f=>uniq.reduce((a,x)=>a+(x[f]||0),0);
 document.getElementById('kpis').innerHTML=[[sum('v'),'vistas en TikTok'],[sum('l'),'me gusta'],[sum('g'),'guardados'],[sum('s'),'compartidos']].map(([v,t])=>`<div><b>${v.toLocaleString('es-CO')}</b><span>${t}</span></div>`).join('');
