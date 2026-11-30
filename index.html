@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Redyz · Portafolio de contenido</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,14 +14,14 @@
    PICTURE: hero en parallax con orbes de malla (oliva, amarillo, lila) y tarjetas de vidrio con cifras reales.
    COLOUR+TYPE: blanco #f8f8f4, tinta #1d1e1a, oliva, amarillo, lila a baja opacidad; Unbounded + Manrope (tipografía de los carruseles Redyz).
    LAYOUT: bento grid de vidrio, botones neumórficos, tres opciones en pestañas, resultados al final. */
-:root{color-scheme:light dark;
+:root{color-scheme:light only;
   --bg:light-dark(#f8f8f4,#141512);--ink:light-dark(#1d1e1a,#f1f0ea);--soft:light-dark(#5b5d55,#b9b8ae);--faint:light-dark(#8a8c82,#8b8a80);
   --olive:#7f8c4c;--yellow:#f2d35b;--lilac:#b7a3ea;
   --glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));--glass2:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));
   --line:light-dark(rgba(29,30,26,.1),rgba(241,240,234,.12));
   --nl:light-dark(#ffffff,#1d1e1a);--nd:light-dark(#dcdcd3,#0a0b09);
   --dark:light-dark(#1d1e1a,#f1f0ea);--darkink:light-dark(#f8f8f4,#141512)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -92,7 +93,10 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .plan{padding:30px;display:flex;flex-direction:column;gap:14px}
 .plan.hot{background:linear-gradient(150deg,light-dark(rgba(242,211,91,.42),rgba(242,211,91,.16)),var(--glass))}
 .plan .price span{display:block;margin-top:4px}
-.prow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.plan{container-type:inline-size}
+.pkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.pkrow .price{font-size:clamp(18px,10.5cqi,28px)!important;white-space:nowrap;min-width:0}
+@container (max-width:230px){.pkrow{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.total-pz{flex-direction:row;align-items:baseline;gap:6px;padding:8px 14px}.total-pz b{font-size:20px}.total-pz span{max-width:none;margin:0}}
 .total-pz{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;padding:10px 12px;border-radius:18px;background:var(--bg);box-shadow:inset 3px 3px 8px var(--nd),inset -3px -3px 8px var(--nl);text-align:center}
 .total-pz b{font:800 24px Unbounded,sans-serif;line-height:1}
 .total-pz span{font-size:11px;line-height:1.2;color:var(--soft);margin-top:4px;max-width:9ch}
@@ -449,7 +453,7 @@ document.getElementById('panels').innerHTML=Object.keys(PLANS).map((k,pi)=>{cons
  return `<div class="panel" id="${k}" role="region" aria-label="${INFO[k].title}" hidden>
  <div class="ptop"><div><h3 style="font-size:28px">${INFO[k].title}</h3><p class="lead">${INFO[k].text}</p></div><button class="neu" data-close aria-label="Cerrar ${INFO[k].title}">Cerrar ✕</button></div>
  <div class="gear glass"><div class="gteam"><small>Equipo de producción</small><b>${GEAR[k].team}</b></div><div class="gitems"><small>Con qué grabamos</small><ul>${GEAR[k].items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>
- <div class="plans">${PLANS[k].map(p=>`<div class="plan glass ${p.hot?'hot':''}">${p.hot?'<span class="pill">Más elegido</span>':''}<h3>${p.name}</h3><div class="prow"><div class="price">${cop(p.price)} <span>/ mes</span></div><div class="total-pz"><b>${p.total}</b><span>piezas en total al mes</span></div></div><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="neu" href="${wa(INFO[k].title+' '+p.name)}" target="_blank" rel="noopener" aria-label="Quiero el paquete ${p.name}">Lo quiero</a></div>`).join('')}</div>
+ <div class="plans">${PLANS[k].map(p=>`<div class="plan glass ${p.hot?'hot':''}">${p.hot?'<span class="pill">Más elegido</span>':''}<h3>${p.name}</h3><div class="pkrow"><div class="price">${cop(p.price)} <span>/ mes</span></div><div class="total-pz"><b>${p.total}</b><span>piezas en total al mes</span></div></div><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="neu" href="${wa(INFO[k].title+' '+p.name)}" target="_blank" rel="noopener" aria-label="Quiero el paquete ${p.name}">Lo quiero</a></div>`).join('')}</div>
  ${k==='organico'?'<p class="note">El total incluye 3 historias diarias de lunes a viernes, calculadas sobre 4 semanas (60 historias al mes).</p>':''}
  <div class="sub"><h3>Lo que hemos hecho · ${list.length} piezas</h3><div class="nav2"><button class="neu" data-dir="-1" data-for="r-${k}" aria-label="Anterior">‹</button><button class="neu" data-dir="1" data-for="r-${k}" aria-label="Siguiente">›</button></div></div>
  <div class="reel" id="r-${k}" tabindex="0">${list.map((it,i)=>card(it,i)).join('')}</div>
