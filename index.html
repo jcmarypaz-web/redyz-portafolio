@@ -203,6 +203,36 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .r1 .pv{font-size:36px}.r2 .pv{font-size:26px}.r3 .pv{font-size:18px}.r4 .pv{font-size:14px}
 .r3 .pr b,.r4 .pr b{font-size:12px}.pstats span{font-size:10px}
 .r3 .pwho,.r4 .pwho{display:none}.r4 .pr{display:none}.pwho{font-size:12px;padding:0 4px 4px}}
+.quiz-band{padding-top:0}
+.qcta{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(26px,4vw,44px);background:linear-gradient(130deg,light-dark(rgba(242,211,91,.35),rgba(242,211,91,.12)),light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05)) 50%,light-dark(rgba(183,163,234,.35),rgba(183,163,234,.12)))}
+.qcta>div{flex:1 1 420px}
+.quiz{margin-top:20px;padding:clamp(24px,4vw,44px);animation:open .5s cubic-bezier(.2,.8,.2,1)}
+.qhead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.qhead span{font-size:13px;white-space:nowrap}
+.qbar{flex:1;height:8px;border-radius:8px;background:var(--bg);box-shadow:inset 2px 2px 5px var(--nd),inset -2px -2px 5px var(--nl);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--olive),var(--yellow),var(--lilac));transition:width .4s}
+.qq{font:700 clamp(20px,2.4vw,28px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 20px}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.qopt{text-align:left;border:0;cursor:pointer;font:600 15px Manrope,sans-serif;color:var(--ink);padding:18px 20px;border-radius:20px;background:var(--bg);box-shadow:5px 5px 12px var(--nd),-5px -5px 12px var(--nl);transition:transform .2s,box-shadow .2s}
+.qopt small{display:block;font-weight:400;color:var(--soft);margin-top:4px;font-size:13px}
+.qopt:hover{transform:translateY(-2px)}
+.qopt[aria-pressed=true]{box-shadow:inset 4px 4px 10px var(--nd),inset -4px -4px 10px var(--nl);outline:2px solid var(--olive)}
+.qopt:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.qres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:760px){.qres{grid-template-columns:1fr}}
+.qpick{padding:28px;border-radius:26px;color:#1d1e1a}
+.qpick.organico{background:linear-gradient(150deg,#e9edcf,#c3cc8e 60%,#f2d35b 130%)}
+.qpick.semi{background:linear-gradient(150deg,#fbf0c4,#f2d35b 60%,#d8c8f4 130%)}
+.qpick.pro{background:linear-gradient(150deg,#2a2b24,#3d3560 70%,#b7a3ea 140%);color:#f8f8f4}
+.qpick small{font-size:13px;opacity:.8}
+.qpick h3{font-size:clamp(26px,3vw,34px);font-weight:800;margin:6px 0 4px}
+.qpick .qp{font:800 clamp(24px,3vw,30px) Unbounded,sans-serif;white-space:nowrap;margin-top:14px}
+.qpick ul{margin:14px 0 0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.qwhy h3{font-size:20px;margin-bottom:12px}
+.qwhy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.qwhy li{padding:14px 16px;border-radius:16px;background:var(--bg);box-shadow:inset 3px 3px 8px var(--nd),inset -3px -3px 8px var(--nl);font-size:15px}
+.qacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .tier{display:grid;gap:22px;margin-top:22px}
 .tier1{grid-template-columns:minmax(0,1fr)}
@@ -244,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <nav><div class="wrap"><div class="bar glass">
   <span class="logo">REDYZ</span>
-  <div class="links"><a href="#equipo">Equipo</a><a href="#paquetes">Paquetes</a><a href="#pauta">Pauta</a><a href="#resultados">Resultados</a></div>
+  <div class="links"><a href="#equipo">Equipo</a><a href="#diagnostico">Encuesta</a><a href="#paquetes">Paquetes</a><a href="#pauta">Pauta</a><a href="#resultados">Resultados</a></div>
   <a class="neu solid" href="https://wa.me/573105085540?text=Hola%20Redyz%2C%20deseo%20adquirir%20un%20paquete%20de%20contenido" target="_blank" rel="noopener">Hablemos</a>
 </div></div></nav>
 
@@ -293,6 +323,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
   <div class="brands" aria-label="Marcas con las que hemos trabajado"><div class="track" id="track"></div></div>
+</div></section>
+
+<section class="band quiz-band" id="diagnostico"><div class="wrap">
+  <div class="qcta glass" id="qcta">
+    <div><p class="tag">Encuesta de 1 minuto</p><h2 style="margin-top:8px">¿No sabes qué paquete es para tu marca?</h2><p class="lead">Respóndenos 6 preguntas sobre lo que quieres lograr, en cuánto tiempo y con qué presupuesto, y te recomendamos el paquete que mejor se alinea contigo.</p></div>
+    <button class="neu solid" id="qstart" aria-controls="quiz" aria-expanded="false">Hacer la encuesta →</button>
+  </div>
+  <div class="quiz glass" id="quiz" hidden>
+    <div class="qhead"><span id="qstep" class="muted"></span><div class="qbar"><i id="qfill"></i></div></div>
+    <div id="qbody" aria-live="polite"></div>
+  </div>
 </div></section>
 
 <section class="band" id="paquetes"><div class="wrap">
@@ -434,6 +475,45 @@ const toggle=(bt,force)=>{const open=force??bt.getAttribute('aria-expanded')!=='
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 blocks.forEach(bt=>bt.addEventListener('click',()=>toggle(bt)));
 document.addEventListener('click',e=>{if(!e.target.closest('[data-close]'))return;const bt=blocks.find(x=>x.getAttribute('aria-expanded')==='true');if(bt){toggle(bt,false);blocksEl.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'center'})}});
+
+/* ====== ENCUESTA ====== */
+const Q=[
+ {id:'goal',q:'¿Qué quieres lograr con tus redes?',o:[['vender','Vender más','Convertir seguidores en clientes'],['conocer','Darme a conocer','Llegar a más personas y ganar seguidores'],['presencia','Estar presente','Publicar constante para mis clientes actuales'],['lanzar','Lanzar algo nuevo','Un producto, servicio o local']]},
+ {id:'time',q:'¿En cuánto tiempo quieres ver resultados?',o:[['1','En 1 mes','Lo necesito ya'],['3','En 2 a 3 meses','Crecimiento sostenido'],['6','En 3 a 6 meses','Construir marca con calma'],['0','Sin afán','Me importa la constancia']]},
+ {id:'budget',q:'¿Cuánto puedes invertir al mes en contenido?',o:[['900000','Menos de $900.000',''],['1200000','$900.000 a $1.200.000',''],['1600000','$1.200.000 a $1.600.000',''],['2200000','$1.600.000 a $2.200.000',''],['3000000','$2.200.000 a $3.000.000',''],['99000000','Más de $3.000.000','']]},
+ {id:'now',q:'¿Cómo está tu marca hoy en redes?',o:[['0','Casi no publico','Empiezo desde cero'],['1','Publico a veces','Sin una estrategia clara'],['2','Publico constante','Pero quiero más alcance'],['3','Ya tengo comunidad','Quiero subir el nivel']]},
+ {id:'quality',q:'¿Qué nivel de producción buscas?',o:[['0','Práctico y ágil','Contenido natural, del día a día'],['1','Cuidado y estratégico','Buena calidad con celular de gama alta'],['2','De nivel profesional','Cámara, luces y equipo profesional']]},
+ {id:'ads',q:'¿Te interesa pautar en redes?',o:[['si','Sí, quiero pautar','Llegar a más personas rápido'],['nose','No sé todavía','Quiero que me asesoren'],['no','Por ahora no','Solo contenido orgánico']]}];
+const LVL=['organico','semi','pro'];
+let qi=0;const A={};
+const qbody=document.getElementById('qbody'),quiz=document.getElementById('quiz'),qstart=document.getElementById('qstart');
+const label=(id)=>{const q=Q.find(x=>x.id===id);return q.o.find(o=>o[0]===A[id])?.[1]||''};
+const recommend=()=>{const B=+A.budget;let L=+A.quality;if(+A.now>=3&&L<1)L=1;if(A.goal==='lanzar'&&L<1&&B>=1100000)L=1;
+ const want=L;let pick=null,lv=L;
+ for(;lv>=0;lv--){const ok=PLANS[LVL[lv]].filter(p=>p.price<=B);if(ok.length){const urgent=A.time==='1'||A.goal==='vender'||A.goal==='lanzar';const hot=ok.find(p=>p.hot);pick=urgent?ok[ok.length-1]:(hot||ok[ok.length-1]);break}}
+ if(!pick){lv=0;pick=PLANS.organico[0]}
+ const why=[];const k=LVL[lv];
+ why.push(`Tu objetivo es ${label('goal').toLowerCase()} y quieres resultados ${A.time==='0'?'con constancia, sin afán':label('time').toLowerCase()}: este paquete te da ${pick.total} piezas al mes para lograrlo.`);
+ why.push(`Se ajusta a tu presupuesto (${label('budget').toLowerCase()}).`);
+ if(lv<want)why.push(`El nivel ${INFO[LVL[want]].title} parte de ${cop(Math.min(...PLANS[LVL[want]].map(p=>p.price)))} al mes; con tu presupuesto te recomendamos empezar aquí y subir de nivel cuando veas resultados.`);
+ else why.push(`Buscas producción ${label('quality').toLowerCase()}: lo grabamos con ${GEAR[k].items.slice(0,2).join(' y ').toLowerCase()}, con un equipo de ${GEAR[k].team}.`);
+ if(A.ads!=='no')why.push(A.ads==='si'?'Como quieres pautar, te sumamos la cotización de Meta Ads para llegar más rápido a nuevos clientes.':'Te asesoramos sin costo sobre si te conviene pautar en Meta, Google o TikTok.');
+ return {k,pick,why}};
+const renderQ=()=>{document.getElementById('qfill').style.width=(qi/Q.length*100)+'%';
+ if(qi>=Q.length){const r=recommend();document.getElementById('qstep').textContent='Tu recomendación';
+  const msg=`Hola Redyz, deseo adquirir un paquete de contenido. Hice la encuesta y me recomendaron: ${INFO[r.k].title} · ${r.pick.name}. Objetivo: ${label('goal')}. Tiempo: ${label('time')}. Presupuesto: ${label('budget')}.`;
+  qbody.innerHTML=`<div class="qres"><div class="qpick ${r.k}"><small>Te recomendamos · nivel ${esc(INFO[r.k].title)}</small><h3>Paquete ${esc(r.pick.name)}</h3><small>${r.pick.total} piezas en total al mes · equipo de ${esc(GEAR[r.k].team)}</small><div class="qp">${cop(r.pick.price)}<small style="display:block;font:400 13px Manrope,sans-serif">al mes</small></div><ul>${r.pick.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+   <div class="qwhy"><h3>Por qué este paquete</h3><ul>${r.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+   <div class="qacts"><a class="neu solid" href="https://wa.me/573105085540?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Quiero este paquete</a><button class="neu" id="qsee">Ver el paquete</button><button class="neu" id="qagain">Volver a empezar</button></div></div></div>`;
+  document.getElementById('qagain').onclick=()=>{qi=0;for(const k in A)delete A[k];renderQ()};
+  document.getElementById('qsee').onclick=()=>{const bt=blocks.find(b=>b.getAttribute('aria-controls')===r.k);toggle(bt,true)};
+  return}
+ const q=Q[qi];document.getElementById('qstep').textContent=`Pregunta ${qi+1} de ${Q.length}`;
+ qbody.innerHTML=`<p class="qq">${q.q}</p><div class="qopts">${q.o.map(o=>`<button class="qopt" data-v="${o[0]}" aria-pressed="${A[q.id]===o[0]}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div><div class="qnav">${qi?'<button class="neu" id="qback">← Anterior</button>':'<span></span>'}</div>`;
+ qbody.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{A[q.id]=b.dataset.v;qi++;renderQ()});
+ const bk=document.getElementById('qback');if(bk)bk.onclick=()=>{qi--;renderQ()};
+ qbody.querySelector('.qopt')?.focus({preventScroll:true})};
+qstart.addEventListener('click',()=>{quiz.hidden=false;qstart.setAttribute('aria-expanded','true');renderQ();quiz.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'start'})});
 const step=()=>EMBED?306:246;
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-dir]');if(!btn)return;document.getElementById(btn.dataset.for).scrollBy({left:+btn.dataset.dir*step()*2,behavior:'smooth'})});
 document.querySelectorAll('.reel').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')r.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')r.scrollBy({left:-step(),behavior:'smooth'})}));
