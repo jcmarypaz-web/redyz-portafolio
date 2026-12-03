@@ -51,7 +51,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .links{display:flex;gap:22px;font-size:14px;color:var(--soft)}
 .links a{text-decoration:none}.links a:hover{color:var(--ink)}
 @media(max-width:760px){.links{display:none}}
-.hero{min-height:calc(100svh - 76px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:32px;padding-bottom:56px}
+.hero{min-height:calc(100svh - 76px - 160px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:24px;padding-bottom:20px}
 .hero h1{font-size:clamp(38px,5.4vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.025em}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#6B6876}
 .htitle{display:flex;flex-direction:column;margin-top:18px;color:#3B3355}
@@ -63,7 +63,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 
 .hero .lead{font-size:18px}
 .actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
-.stage{position:relative;height:min(560px,64vh)}
+.stage{position:relative;height:min(540px,58vh)}
 .layer{position:absolute;will-change:transform}
 .photo{inset:-2% 10% 0 4%;display:grid;place-items:center;text-align:center;color:var(--faint);font-size:14px;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 76%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 76%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 62%,transparent 98%);mask-composite:intersect}
@@ -88,10 +88,10 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .member small{display:block;color:var(--soft);font-size:13px}
 .big{font:700 clamp(40px,5vw,60px) Unbounded,sans-serif;letter-spacing:-.03em;line-height:1}
 .muted{color:var(--soft);font-size:15px}
-.brands{overflow:hidden;padding:22px 0;margin-top:18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.brands{overflow:hidden;padding:18px 0 26px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:16px;width:max-content;animation:roll 50s linear infinite}
-.brand{flex:none;min-width:170px;height:76px;display:grid;place-items:center;padding:0 22px;border-radius:18px;font:600 16px Unbounded,sans-serif;color:var(--soft);white-space:nowrap}
-.brand img{max-height:54px;max-width:170px;width:auto;height:auto;display:block}
+.brand{flex:none;min-width:190px;height:96px;display:grid;place-items:center;padding:0 22px;border-radius:18px;font:600 16px Unbounded,sans-serif;color:var(--soft);white-space:nowrap}
+.brand img{max-height:66px;max-width:200px;width:auto;height:auto;display:block}
 @keyframes roll{to{transform:translateX(-50%)}}
 .tabs{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .panel{margin-top:34px}
@@ -284,9 +284,29 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 footer{padding:30px 0 50px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.h-holo,.track,.ritem,.pcard,.panel{animation:none}.layer,.orb{transform:none!important}html{scroll-behavior:auto}}
+
+/* banda de logos en el landing */
+.logoband{position:relative;margin-top:0}
+.lb-head{display:flex;align-items:center;justify-content:center;gap:16px}
+.lb-head .eyebrow{margin:0;text-align:center;white-space:nowrap}
+.lb-line{flex:0 1 120px;height:1px;background:linear-gradient(90deg,transparent,#B8A9D6,transparent)}
+.logoband .track{animation-duration:42s}
+@media(max-width:600px){.lb-line{flex-basis:28px}.lb-head .eyebrow{white-space:normal;font-size:11px}.brand{min-width:150px;height:80px}.brand img{max-height:54px;max-width:160px}}
+.logoband:hover .track{animation-play-state:paused}
+/* aparición tecnológica */
+.rv{transition:opacity .7s ease var(--d,0s),clip-path 1s cubic-bezier(.7,0,.2,1) var(--d,0s),filter .9s ease var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv:not(.in){opacity:0;clip-path:inset(0 0 100% 0);filter:blur(10px) saturate(1.6);translate:0 18px}
+.rv.in:not(.done){clip-path:inset(-40% -8% -40% -8%)}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;z-index:5;border-radius:2px;background:linear-gradient(90deg,transparent,#C9B8F0 20%,#fff 50%,#C9B8F0 80%,transparent);box-shadow:0 0 14px 3px rgba(170,150,230,.55),0 0 40px 8px rgba(200,190,240,.25);animation:scan 1.1s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes scan{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+.dec{font-variant-ligatures:none}
+.dec i{font-style:normal;color:#9A8CC8;opacity:.85}
+.gridfx{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:linear-gradient(rgba(150,135,200,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(150,135,200,.10) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+@media(prefers-reduced-motion:reduce){.rv,.rv:not(.in){opacity:1;clip-path:none;filter:none;translate:none;transition:none}.scan{display:none}}
 </style>
 </head>
 <body>
+<div class="gridfx" aria-hidden="true"></div>
 <div class="mesh" aria-hidden="true"><div class="orb o1" data-speed=".12"></div><div class="orb o2" data-speed="-.08"></div><div class="orb o3" data-speed=".18"></div><div class="orb o4" data-speed="-.14"></div></div>
 
 <nav><div class="wrap"><div class="bar glass">
@@ -310,6 +330,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="layer chip glass c3" data-depth=".38"><b>3 años</b><small>en la industria creativa</small></div>
   </div>
 </header>
+
+<section class="logoband" aria-label="Marcas que confían en Redyz">
+  <div class="wrap lb-head"><span class="lb-line"></span><p class="eyebrow">Marcas que confían en Redyz</p><span class="lb-line"></span></div>
+  <div class="brands"><div class="track" id="track"></div></div>
+</section>
 
 <section class="band quiz-band" id="diagnostico"><div class="wrap">
   <div class="qintro"><p class="eyebrow">Empecemos por tu marca</p><h2 style="margin-top:10px">Cuéntanos qué quieres lograr</h2><p class="lead">6 preguntas, 1 minuto. Con tus respuestas te recomendamos el paquete ideal y te mostramos nuestros niveles de contenido y resultados.</p></div>
@@ -384,7 +409,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
   </div>
-  <div class="brands" aria-label="Marcas con las que hemos trabajado"><div class="track" id="track"></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -554,6 +578,50 @@ if(!reduce){const layers=[...document.querySelectorAll('[data-depth]')],orbs=[..
  addEventListener('scroll',req,{passive:true});
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});paint()}
 }
+
+/* ===== aparición tecnológica ===== */
+(()=>{
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const SEL=['.hero .eyebrow','.hero .h-a','.hero .h-glass','.hero .h-script','.hero .lead','.hero .actions','.hero .photo','.hero .chip','.lb-head','.logoband .brands',
+  'section .eyebrow','section h2','section h3','section .lead','section .muted','.quiz','.glass','.block','.pcard','.stats','.big','.member','.cta > *','footer .wrap > *'];
+ const GL=new Set();
+ const decode=el=>{
+  if(RM||el.dataset.dec||el.children.length||!el.textContent.trim())return;
+  el.dataset.dec=1;const fin=el.textContent,G='01<>/_#*+=:;ABCDEFXZ',n=fin.length;let f=0;const tot=Math.min(26,10+n/2);
+  el.classList.add('dec');
+  const tick=()=>{f++;const k=Math.floor(n*f/tot);
+   el.innerHTML=fin.slice(0,k).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'<i>'+[...fin.slice(k)].map(c=>c===' '?' ':G[Math.random()*G.length|0]).join('')+'</i>';
+   if(f<tot)requestAnimationFrame(()=>setTimeout(tick,28));else{el.textContent=fin;el.classList.remove('dec')}};
+  tick()};
+ const scan=el=>{
+  if(RM||!el.matches('.glass,.photo')||el.matches('.block,.brand'))return;
+  if(getComputedStyle(el).position==='static')el.style.position='relative';
+  const s=document.createElement('i');s.className='scan';s.setAttribute('aria-hidden','true');el.append(s);
+  setTimeout(()=>s.remove(),1300)};
+ const W=new Set();let pend=0;const check=()=>{pend=0;const vh=innerHeight;W.forEach(el=>{if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')return;const r=el.getBoundingClientRect();if(r.top<vh*.94&&r.bottom>0){W.delete(el);show(el)}})};
+ addEventListener('scroll',()=>{if(!pend){pend=1;requestAnimationFrame(check)}},{passive:true});addEventListener('resize',check);
+ const io={observe:el=>{W.add(el);if(!pend){pend=1;requestAnimationFrame(check)}}};
+ const show=el=>{
+   el.classList.add('in');const d=parseFloat(getComputedStyle(el).getPropertyValue('--d'))||0;
+   setTimeout(()=>{scan(el);if(el.matches('h2,.eyebrow,.big,.lb-head .eyebrow'))decode(el)},d*1000+120);
+   setTimeout(()=>el.classList.add('done'),d*1000+1400)};
+ const arm=root=>{
+  root.querySelectorAll(SEL.join(',')).forEach(el=>{
+   if(GL.has(el)||el.closest('.rv')&&!el.closest('.hero'))return;
+   if(el.closest('.track')&&!el.matches('.brands'))return;
+   GL.add(el);
+   const sib=[...el.parentElement.children].filter(x=>x.matches(SEL.join(',')));
+   const i=Math.max(0,sib.indexOf(el));
+   if(!el.style.getPropertyValue('--d'))el.style.setProperty('--d',(el.closest('.hero')?0:Math.min(i,6)*.09)+'s');
+   el.classList.add('rv');io.observe(el)})};
+ // secuencia del inicio
+ [['.hero .eyebrow',.05],['.hero .h-a',.2],['.hero .h-glass',.35],['.hero .h-script',.55],['.hero .photo',.4],['.hero .lead',.75],['.hero .actions',.9],['.hero .c2',1.1],['.hero .c3',1.25],['.lb-head',1.3],['.logoband .brands',1.45]]
+  .forEach(([q,d])=>document.querySelectorAll(q).forEach(el=>el.style.setProperty('--d',d+'s')));
+ arm(document);
+ const g=document.getElementById('gated');
+ if(g)new MutationObserver(()=>{if(!g.hidden)requestAnimationFrame(()=>{arm(g);check()})}).observe(g,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1&&!nd.closest('.track')&&!nd.classList.contains('scan'))arm(nd.parentElement||document)}))).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
