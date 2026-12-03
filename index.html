@@ -7,7 +7,7 @@
 <title>Redyz · Portafolio de contenido</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: elegante, cálida, segura; blanco con aire y visos de color.
    IDEA: un estudio de luz: capas de vidrio flotando sobre una malla de color.
@@ -53,9 +53,11 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 @media(max-width:760px){.links{display:none}}
 .hero{min-height:calc(100svh - 76px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:32px;padding-bottom:56px}
 .hero h1{font-size:clamp(38px,5.4vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.025em}
-.htitle{display:flex;flex-direction:column;line-height:.98;color:#3B3355}
-.htitle .h-a{font-size:clamp(34px,4.6vw,60px);font-weight:800;letter-spacing:-.025em}
-.h-glass{font-size:clamp(54px,8vw,106px);font-weight:800;letter-spacing:-.035em;line-height:1;padding:.04em 0 .08em;background:linear-gradient(180deg,#ffffff 0%,#E6E2F2 30%,#9C95B8 50%,#EEEBF8 66%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.9);filter:drop-shadow(0 10px 18px rgba(110,90,170,.28)) drop-shadow(0 1px 0 rgba(80,70,110,.55))}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#6B6876}
+.htitle{display:flex;flex-direction:column;margin-top:18px;color:#3B3355}
+.htitle .h-a{font-size:clamp(32px,4.2vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.h-glass{font-size:clamp(56px,8.2vw,108px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:.06em;padding-bottom:.06em;background:linear-gradient(180deg,#FFFFFF 0%,#DCD8EA 38%,#9893B0 52%,#EEECF6 70%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(120,110,150,.28)) drop-shadow(0 1px 0 rgba(90,90,105,.45))}
+.h-script{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:1;color:#8A8497;margin-top:-.12em;letter-spacing:0}
 .h-holo{background:linear-gradient(100deg,#E48DBF 0%,#A68BEF 40%,#5BC3BF 75%,#E48DBF 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 9s ease-in-out infinite}
 @keyframes holo{50%{background-position:100% 0}}
 
@@ -68,9 +70,9 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .chip{padding:16px 20px;border-radius:20px}
 .chip b{display:block;font:700 30px Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .chip small{color:var(--soft);font-size:13px}
-.c1{left:0;bottom:4%}.c2{right:0;top:8%}.c3{right:4%;bottom:18%}
-.ring{width:150px;height:150px;border-radius:50%;border:1px solid var(--line);left:-4%;top:2%}
-.dot{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--yellow));opacity:.85;right:22%;top:-2%}
+.c2{left:-2%;bottom:14%}.c3{right:-2%;bottom:2%}
+.ring{width:150px;height:150px;border-radius:50%;border:1px solid var(--line);right:-4%;bottom:26%}
+.dot{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--yellow));opacity:.85;left:8%;bottom:2%}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:auto}.stage{height:440px}}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
 .cell{padding:28px}
@@ -242,6 +244,12 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .qwhy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .qwhy li{padding:14px 16px;border-radius:16px;background:var(--bg);box-shadow:inset 3px 3px 8px var(--nd),inset -3px -3px 8px var(--nl);font-size:15px}
 .qacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.qintro{max-width:760px;margin-bottom:8px}
+#diagnostico{padding-top:clamp(24px,4vw,56px)}
+.rbadge{position:relative;align-self:flex-start;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#3B3355;color:#fff;box-shadow:0 8px 18px rgba(59,51,85,.3)}
+.b-pro .rbadge{background:#fff;color:#3B3355}
+.block.reco{box-shadow:0 0 0 3px #A68BEF,0 40px 70px -30px rgba(110,90,170,.55)}
+@media(max-width:860px){.blocks{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none}.blocks>.block{scroll-snap-align:start}.blocks .panel{grid-column:auto}}
 .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .tier{display:grid;gap:22px;margin-top:22px}
 .tier1{grid-template-columns:minmax(0,1fr)}
@@ -283,19 +291,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <nav><div class="wrap"><div class="bar glass">
   <span class="logo">REDYZ</span>
-  <div class="links"><a href="#equipo">Equipo</a><a href="#diagnostico">Encuesta</a><a href="#paquetes">Paquetes</a><a href="#pauta">Pauta</a><a href="#resultados">Resultados</a></div>
+  <div class="links"><a href="#diagnostico">Encuesta</a><a class="gl" href="#paquetes" hidden>Paquetes</a><a class="gl" href="#resultados" hidden>Resultados</a><a class="gl" href="#pauta" hidden>Pauta</a><a class="gl" href="#equipo" hidden>Equipo</a></div>
   <a class="neu solid" href="https://wa.me/573105085540?text=Hola%20Redyz%2C%20deseo%20adquirir%20un%20paquete%20de%20contenido" target="_blank" rel="noopener">Hablemos</a>
 </div></div></nav>
 
 <header class="wrap hero">
   <div>
-    <p class="tag">Laboratorio creativo y estratégico · Medellín</p>
-    <h1 class="htitle" style="margin-top:14px"><span class="h-a">Convierte</span><span class="h-glass">miradas</span><span class="h-a">en <span class="h-holo">clientes.</span></span></h1>
-    <p class="lead">Creamos, grabamos y editamos contenido con estrategia para que tu marca se vea, se sienta y venda. Elige el nivel de producción que tu negocio necesita hoy.</p>
-    <div class="actions">
-      <a class="neu solid" href="#paquetes">Ver paquetes</a>
-      <a class="neu" href="#resultados">Ver resultados</a>
-    </div>
+    <p class="eyebrow">Redyz · Laboratorio creativo</p>
+    <h1 class="htitle"><span class="h-a">Convierte</span><span class="h-glass">miradas</span><span class="h-script">en clientes</span></h1>
+    <p class="lead">Creamos, grabamos y editamos contenido con estrategia para que tu marca se vea, se sienta y venda.</p>
+    <div class="actions"><a class="neu solid" href="#diagnostico">Empezar la encuesta ↓</a></div>
   </div>
   <div class="stage" aria-hidden="true">
     <div class="layer ring" data-depth="-.25"></div>
@@ -305,6 +310,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="layer chip glass c3" data-depth=".38"><b>3 años</b><small>en la industria creativa</small></div>
   </div>
 </header>
+
+<section class="band quiz-band" id="diagnostico"><div class="wrap">
+  <div class="qintro"><p class="eyebrow">Empecemos por tu marca</p><h2 style="margin-top:10px">Cuéntanos qué quieres lograr</h2><p class="lead">6 preguntas, 1 minuto. Con tus respuestas te recomendamos el paquete ideal y te mostramos nuestros niveles de contenido y resultados.</p></div>
+  <div class="quiz glass" id="quiz">
+    <div class="qhead"><span id="qstep" class="muted"></span><div class="qbar"><i id="qfill"></i></div></div>
+    <div id="qbody" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<div id="gated" hidden>
+<section class="band" id="paquetes"><div class="wrap">
+  <p class="tag">Paquetes de contenido</p>
+  <h2 style="margin-top:10px">Tres formas de producir, un mismo cuidado</h2>
+  <p class="lead">Elige un nivel para ver sus paquetes, lo que hemos hecho y cómo le fue. Todos los paquetes son mensuales.</p>
+  <div class="blocks" id="blocks"></div>
+  <div id="panels"></div>
+</div></section>
+
+<section class="band" id="resultados"><div class="wrap">
+  <p class="tag">Resultados</p>
+  <h2 style="margin-top:10px">Lo que más ha movido nuestro contenido</h2>
+  <div class="total">
+    <div class="glass hero-num">
+      <p class="muted">Suma de visualizaciones de los contenidos que hemos producido</p>
+      <div class="big" style="margin-top:8px">Más de 3M</div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </div>
+  <h3 class="pyr-title">Top 10 de nuestros contenidos</h3>
+  <div id="top"></div>
+  <p class="note pyr-note">Cómo elegimos el top 10: por vistas e interacción (me gusta, comentarios, compartidos y guardados) en TikTok. Cifras públicas al 29 de noviembre de 2026; Instagram no muestra vistas públicas.</p>
+</div></section>
+
+<section class="band" id="pauta"><div class="wrap">
+  <div class="ads glass">
+    <div class="ads-copy">
+      <p class="tag">Publicidad pagada</p>
+      <h2 style="margin-top:10px">Llega a muchas más personas, más rápido</h2>
+      <p class="lead">Si deseas hacer pautas y llegar a muchas más personas de manera rápida y eficaz, vender y lograr un gran impacto, las pautas con Meta serán nuestro mejor aliado.</p>
+      <p class="lead" style="margin-top:10px">Manejamos <b>Meta Ads, Google Ads y TikTok Ads</b>.</p>
+      <p class="ads-note">Este servicio se cotiza aparte, según tu objetivo y tu presupuesto de pauta.</p>
+      <div class="actions"><a class="neu solid" href="https://wa.me/573105085540?text=Hola%20Redyz%2C%20deseo%20cotizar%20publicidad%20pagada" target="_blank" rel="noopener">Cotizar pauta</a></div>
+    </div>
+    <ul class="ads-list">
+      <li class="ad-main"><b>Meta Ads</b><span>Facebook e Instagram: nuestro mejor aliado para vender y lograr impacto.</span></li>
+      <li><b>Google Ads</b><span>Aparece cuando te buscan.</span></li>
+      <li><b>TikTok Ads</b><span>Alcance masivo con formato vertical.</span></li>
+    </ul>
+  </div>
+</div></section>
 
 <section class="band" id="equipo"><div class="wrap">
   <p class="tag">Quiénes somos</p>
@@ -332,58 +387,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="brands" aria-label="Marcas con las que hemos trabajado"><div class="track" id="track"></div></div>
 </div></section>
 
-<section class="band quiz-band" id="diagnostico"><div class="wrap">
-  <div class="qcta glass" id="qcta">
-    <div><p class="tag">Encuesta de 1 minuto</p><h2 style="margin-top:8px">¿No sabes qué paquete es para tu marca?</h2><p class="lead">Respóndenos 6 preguntas sobre lo que quieres lograr, en cuánto tiempo y con qué presupuesto, y te recomendamos el paquete que mejor se alinea contigo.</p></div>
-    <button class="neu solid" id="qstart" aria-controls="quiz" aria-expanded="false">Hacer la encuesta →</button>
-  </div>
-  <div class="quiz glass" id="quiz" hidden>
-    <div class="qhead"><span id="qstep" class="muted"></span><div class="qbar"><i id="qfill"></i></div></div>
-    <div id="qbody" aria-live="polite"></div>
-  </div>
-</div></section>
-
-<section class="band" id="paquetes"><div class="wrap">
-  <p class="tag">Paquetes de contenido</p>
-  <h2 style="margin-top:10px">Tres formas de producir, un mismo cuidado</h2>
-  <p class="lead">Elige un nivel para ver sus paquetes, lo que hemos hecho y cómo le fue. Todos los paquetes son mensuales.</p>
-  <div class="blocks" id="blocks"></div>
-  <div id="panels"></div>
-</div></section>
-
-<section class="band" id="pauta"><div class="wrap">
-  <div class="ads glass">
-    <div class="ads-copy">
-      <p class="tag">Publicidad pagada</p>
-      <h2 style="margin-top:10px">Llega a muchas más personas, más rápido</h2>
-      <p class="lead">Si deseas hacer pautas y llegar a muchas más personas de manera rápida y eficaz, vender y lograr un gran impacto, las pautas con Meta serán nuestro mejor aliado.</p>
-      <p class="lead" style="margin-top:10px">Manejamos <b>Meta Ads, Google Ads y TikTok Ads</b>.</p>
-      <p class="ads-note">Este servicio se cotiza aparte, según tu objetivo y tu presupuesto de pauta.</p>
-      <div class="actions"><a class="neu solid" href="https://wa.me/573105085540?text=Hola%20Redyz%2C%20deseo%20cotizar%20publicidad%20pagada" target="_blank" rel="noopener">Cotizar pauta</a></div>
-    </div>
-    <ul class="ads-list">
-      <li class="ad-main"><b>Meta Ads</b><span>Facebook e Instagram: nuestro mejor aliado para vender y lograr impacto.</span></li>
-      <li><b>Google Ads</b><span>Aparece cuando te buscan.</span></li>
-      <li><b>TikTok Ads</b><span>Alcance masivo con formato vertical.</span></li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="band" id="resultados"><div class="wrap">
-  <p class="tag">Resultados</p>
-  <h2 style="margin-top:10px">Lo que más ha movido nuestro contenido</h2>
-  <div class="total">
-    <div class="glass hero-num">
-      <p class="muted">Suma de visualizaciones de los contenidos que hemos producido</p>
-      <div class="big" style="margin-top:8px">Más de 3M</div>
-      <div class="kpis" id="kpis"></div>
-    </div>
-  </div>
-  <h3 class="pyr-title">Top 10 de nuestros contenidos</h3>
-  <div id="top"></div>
-  <p class="note pyr-note">Cómo elegimos el top 10: por vistas e interacción (me gusta, comentarios, compartidos y guardados) en TikTok. Cifras públicas al 29 de noviembre de 2026; Instagram no muestra vistas públicas.</p>
-</div></section>
-
 <section class="band"><div class="wrap">
   <div class="glass cta">
     <h2>¿Qué nivel necesita tu marca?</h2>
@@ -392,6 +395,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="note" style="margin:0">WhatsApp 310 508 5540</p>
   </div>
 </div></section>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <footer><div class="wrap"><span class="logo">REDYZ</span><span>By Marypaz Cadavid · Laboratorio creativo y estratégico</span></div></footer>
 
@@ -400,7 +418,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* ====== DATOS: equipo, logos, testimonios y métricas ====== */
 const TEAM=[]; /* {name,role,photo} cuando haya fotos del equipo */
 const LOGOS={'LookMe Studio':'logos/lookme.png','SM Lash Academy':'logos/sm-lash-academy.png','SM Tienda Lash':'logos/sm-tienda-lash.png','Kathe Vásquez Studio':'logos/kathe-vasquez-studio.png','Queen Insumos':'logos/queen-insumos.png','Force Company':'logos/force.png','Skål Sport Bar':'logos/skal.png'};
-const BRANDS=['LookMe Studio','SM Lash Academy','Skål Sport Bar','SM Tienda Lash','Kathe Vásquez Studio','Queen Insumos','Force Company','SM Sara Lash','Zona Digital','Castillo Rosado','Importadora Sofimar','Centro Estético Isabela Ruiz','VM Lash','Barbie Lash'].map(n=>({name:n,logo:LOGOS[n]||''}));
+const BRANDS=['LookMe Studio','SM Lash Academy','Skål Sport Bar','SM Tienda Lash','Kathe Vásquez Studio','Queen Insumos','Force Company','SM Sara Lash','Zona Digital','Castillo Rosado','Importadora Sofimar','Centro Estético Isabela Ruiz','VM Lash','Barbie Lash'].filter(n=>LOGOS[n]).map(n=>({name:n,logo:LOGOS[n]}));
 const PLANS={
  organico:[
   {name:'Mini',price:790000,total:64,items:['4 piezas de contenido entre videos y carruseles','3 historias diarias de lunes a viernes']},
@@ -480,7 +498,7 @@ document.getElementById('kpis').innerHTML=[[sum('v'),'vistas en TikTok'],[sum('l
 /* pestañas y carruseles */
 const blocksEl=document.getElementById('blocks'),blocks=[...blocksEl.querySelectorAll('.block')];
 const narrow=matchMedia('(max-width:860px)'),home=document.getElementById('panels');
-const toggle=(bt,force)=>{const open=force??bt.getAttribute('aria-expanded')!=='true';const pn=document.getElementById(bt.getAttribute('aria-controls'));if(open){if(narrow.matches)bt.after(pn);else home.append(pn)}blocks.forEach(x=>{const on=x===bt&&open;x.setAttribute('aria-expanded',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});blocksEl.classList.toggle('has-open',open);if(open)setTimeout(()=>document.getElementById(bt.getAttribute('aria-controls')).scrollIntoView({behavior:reduceM?'auto':'smooth',block:'start'}),120)};
+const toggle=(bt,force)=>{const open=force??bt.getAttribute('aria-expanded')!=='true';const pn=document.getElementById(bt.getAttribute('aria-controls'));if(open)home.append(pn);blocks.forEach(x=>{const on=x===bt&&open;x.setAttribute('aria-expanded',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});blocksEl.classList.toggle('has-open',open);if(open)setTimeout(()=>document.getElementById(bt.getAttribute('aria-controls')).scrollIntoView({behavior:reduceM?'auto':'smooth',block:'start'}),120)};
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 blocks.forEach(bt=>bt.addEventListener('click',()=>toggle(bt)));
 document.addEventListener('click',e=>{if(!e.target.closest('[data-close]'))return;const bt=blocks.find(x=>x.getAttribute('aria-expanded')==='true');if(bt){toggle(bt,false);blocksEl.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'center'})}});
@@ -495,7 +513,9 @@ const Q=[
  {id:'ads',q:'¿Te interesa pautar en redes?',o:[['si','Sí, quiero pautar','Llegar a más personas rápido'],['nose','No sé todavía','Quiero que me asesoren'],['no','Por ahora no','Solo contenido orgánico']]}];
 const LVL=['organico','semi','pro'];
 let qi=0;const A={};
-const qbody=document.getElementById('qbody'),quiz=document.getElementById('quiz'),qstart=document.getElementById('qstart');
+const qbody=document.getElementById('qbody'),quiz=document.getElementById('quiz');
+const store={get(){try{return JSON.parse(localStorage.getItem('redyz_q')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('redyz_q',JSON.stringify(v))}catch(e){}}};
+const unlock=(k,scroll)=>{const g=document.getElementById('gated');const first=g.hidden;g.hidden=false;document.querySelectorAll('.links .gl').forEach(a=>a.hidden=false);blocks.forEach(b=>{const on=b.getAttribute('aria-controls')===k;b.classList.toggle('reco',on);b.querySelector('.rbadge')?.remove();if(on)b.insertAdjacentHTML('afterbegin','<span class="rbadge">Recomendado para ti</span>')});{const rb=blocks.find(b=>b.classList.contains('reco')),sc=rb&&rb.parentElement;if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=rb.offsetLeft-sc.offsetLeft-4;}if(first&&scroll)setTimeout(()=>document.getElementById('paquetes').scrollIntoView({behavior:reduceM?'auto':'smooth',block:'start'}),900)};
 const label=(id)=>{const q=Q.find(x=>x.id===id);return q.o.find(o=>o[0]===A[id])?.[1]||''};
 const recommend=()=>{const B=+A.budget;let L=+A.quality;if(+A.now>=3&&L<1)L=1;if(A.goal==='lanzar'&&L<1&&B>=1100000)L=1;
  const want=L;let pick=null,lv=L;
@@ -509,7 +529,7 @@ const recommend=()=>{const B=+A.budget;let L=+A.quality;if(+A.now>=3&&L<1)L=1;if
  if(A.ads!=='no')why.push(A.ads==='si'?'Como quieres pautar, te sumamos la cotización de Meta Ads para llegar más rápido a nuevos clientes.':'Te asesoramos sin costo sobre si te conviene pautar en Meta, Google o TikTok.');
  return {k,pick,why}};
 const renderQ=()=>{document.getElementById('qfill').style.width=(qi/Q.length*100)+'%';
- if(qi>=Q.length){const r=recommend();document.getElementById('qstep').textContent='Tu recomendación';
+ if(qi>=Q.length){const r=recommend();store.set({...A});unlock(r.k,!renderQ.silent);document.getElementById('qstep').textContent='Tu recomendación';
   const msg=`Hola Redyz, deseo adquirir un paquete de contenido. Hice la encuesta y me recomendaron: ${INFO[r.k].title} · ${r.pick.name}. Objetivo: ${label('goal')}. Tiempo: ${label('time')}. Presupuesto: ${label('budget')}.`;
   qbody.innerHTML=`<div class="qres"><div class="qpick ${r.k}"><small>Te recomendamos · nivel ${esc(INFO[r.k].title)}</small><h3>Paquete ${esc(r.pick.name)}</h3><small>${r.pick.total} piezas en total al mes · equipo de ${esc(GEAR[r.k].team)}</small><div class="qp">${cop(r.pick.price)}<small style="display:block;font:400 13px Manrope,sans-serif">al mes</small></div><ul>${r.pick.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
    <div class="qwhy"><h3>Por qué este paquete</h3><ul>${r.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
@@ -521,15 +541,15 @@ const renderQ=()=>{document.getElementById('qfill').style.width=(qi/Q.length*100
  qbody.innerHTML=`<p class="qq">${q.q}</p><div class="qopts">${q.o.map(o=>`<button class="qopt" data-v="${o[0]}" aria-pressed="${A[q.id]===o[0]}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div><div class="qnav">${qi?'<button class="neu" id="qback">← Anterior</button>':'<span></span>'}</div>`;
  qbody.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{A[q.id]=b.dataset.v;qi++;renderQ()});
  const bk=document.getElementById('qback');if(bk)bk.onclick=()=>{qi--;renderQ()};
- qbody.querySelector('.qopt')?.focus({preventScroll:true})};
-qstart.addEventListener('click',()=>{quiz.hidden=false;qstart.setAttribute('aria-expanded','true');renderQ();quiz.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'start'})});
+ if(qi)qbody.querySelector('.qopt')?.focus({preventScroll:true})};
+{const saved=store.get();if(saved&&Q.every(q=>saved[q.id])){Object.assign(A,saved);qi=Q.length;renderQ.silent=true;renderQ();renderQ.silent=false}else renderQ();}
 const step=()=>EMBED?306:246;
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-dir]');if(!btn)return;document.getElementById(btn.dataset.for).scrollBy({left:+btn.dataset.dir*step()*2,behavior:'smooth'})});
 document.querySelectorAll('.reel').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')r.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')r.scrollBy({left:-step(),behavior:'smooth'})}));
 /* parallax */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce){const layers=[...document.querySelectorAll('[data-depth]')],orbs=[...document.querySelectorAll('[data-speed]')];let mx=0,my=0,tick=false;
- const paint=()=>{const y=scrollY;layers.forEach(l=>{const d=+l.dataset.depth;l.style.transform=`translate3d(${mx*d*40}px,${-y*d*.6+my*d*40}px,0)`});orbs.forEach(o=>{o.style.transform=`translate3d(0,${y*+o.dataset.speed}px,0)`});tick=false};
+ const paint=()=>{const y=scrollY;layers.forEach(l=>{const d=+l.dataset.depth,sy=l.classList.contains('chip')?0:-y*d*.6;l.style.transform=`translate3d(${mx*d*30}px,${sy+my*d*30}px,0)`});orbs.forEach(o=>{o.style.transform=`translate3d(0,${y*+o.dataset.speed}px,0)`});tick=false};
  const req=()=>{if(!tick){tick=true;requestAnimationFrame(paint)}};
  addEventListener('scroll',req,{passive:true});
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});paint()}
