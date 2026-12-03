@@ -316,6 +316,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .dec i{font-style:normal;color:#9A8CC8;opacity:.85}
 .gridfx{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:linear-gradient(rgba(150,135,200,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(150,135,200,.10) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
 @media(prefers-reduced-motion:reduce){.rv,.rv:not(.in){opacity:1;clip-path:none;filter:none;translate:none;transition:none}.scan{display:none}}
+
+/* contacto después del resultado (estilo bienvenida Redyz Lab) */
+.qcontact{margin-top:26px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.qcontact{grid-template-columns:1fr}}
+.qcontact h3{font:700 clamp(20px,2.2vw,26px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 6px;color:#3B3355}
+.qcontact p.sub{margin:0 0 16px;color:#5B5474;font-size:15px}
+.lf{display:grid;gap:12px}
+.lf label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#3B3355}
+.lf input[type=email],.lf input[type=tel],.lf input[type=text]{font:500 16px Manrope,sans-serif;color:#2b2540;padding:14px 16px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #E6DEFA,0 8px 18px -12px rgba(110,69,217,.25);outline:none}
+.lf input:focus{box-shadow:inset 0 0 0 2px #A895E6,0 8px 18px -12px rgba(110,69,217,.35)}
+.lf .ok{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:12.5px;color:#5B5474;line-height:1.4}
+.lf .ok input{margin-top:2px;accent-color:#7B62D6;width:18px;height:18px;flex:none}
+.lf .err{color:#B0365B;font-size:13px;font-weight:600;min-height:1em}
+.perla{display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:800 15px Manrope,sans-serif;color:#3B3355;background:linear-gradient(135deg,#F3EEFF 0%,#FDEDF5 55%,#E9F9F8 100%);box-shadow:inset 0 0 0 2px #fff,0 0 0 1px rgba(149,114,234,.35),0 14px 30px rgba(149,114,234,.22);transition:transform .2s,box-shadow .2s;width:100%;box-sizing:border-box}
+.perla:hover{transform:translateY(-2px)}
+.perla.dark{background:#1d1b24;color:#fff;box-shadow:0 14px 30px -12px rgba(40,30,80,.5)}
+.perla[disabled]{opacity:.6;cursor:wait}
+.qalt{display:grid;gap:14px}
+.qalt .or{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#5B5474;display:flex;align-items:center;gap:10px}
+.qalt .or::before,.qalt .or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#CFC4F0,transparent)}
+.cal{display:grid;gap:12px;padding:16px;border-radius:20px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1.5px #E6DEFA}
+.cal[hidden]{display:none}
+.cal small{font-size:12px;font-weight:700;color:#5B5474;letter-spacing:.08em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;cursor:pointer;font:700 13px Manrope,sans-serif;color:#3B3355;padding:9px 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #E6DEFA}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,#E9E0FF,#FBE3F0);box-shadow:inset 0 0 0 2px #A895E6}
+.lsent{padding:22px;border-radius:20px;background:linear-gradient(135deg,#F3EEFF,#E9F9F8);color:#3B3355;font-weight:600}
+.lsent b{display:block;font:700 18px Unbounded,sans-serif;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -603,12 +631,72 @@ const recommend=()=>{const B=+A.budget;let L=+A.quality;if(+A.now>=3&&L<1)L=1;if
  else why.push(`Buscas producción ${label('quality').toLowerCase()}: lo grabamos con ${GEAR[k].items.slice(0,2).join(' y ').toLowerCase()}, con un equipo de ${GEAR[k].team}.`);
  if(A.ads!=='no')why.push(A.ads==='si'?'Como quieres pautar, te sumamos la cotización de Meta Ads para llegar más rápido a nuevos clientes.':'Te asesoramos sin costo sobre si te conviene pautar en Meta, Google o TikTok.');
  return {k,pick,why}};
+
+/* ===== contacto: datos del cliente, WhatsApp y llamada ===== */
+const WA='573105085540',LEAD_TO='jc.marypaz@gmail.com';
+const WA_ICON='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.4z"></path><path d="M9 8.6c0 3.3 2.8 6.4 6.3 6.4l1.1-1.4-1.9-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-1.9z"></path></svg>';
+const PH_ICON='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+const leadStore={get(){try{return JSON.parse(localStorage.getItem('redyz_lead')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('redyz_lead',JSON.stringify(v))}catch(e){}}};
+const DIAS=(()=>{const out=[],n=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const d=new Date();d.setDate(d.getDate()+1);while(out.length<6){if(d.getDay()!==0)out.push(`${n[d.getDay()]} ${d.getDate()} ${m[d.getMonth()]}`);d.setDate(d.getDate()+1)}return out})();
+const HORAS=['9:00 a.m.','11:00 a.m.','2:00 p.m.','4:00 p.m.','6:00 p.m.'];
+function contactHTML(r){
+ const sent=leadStore.get();
+ const left=sent?`<div class="lsent"><b>¡Gracias, ${esc(sent.nombre||'ya tenemos tus datos')}!</b>Recibimos tu correo y tu WhatsApp. Te contactamos muy pronto para contarte más del paquete ${esc(r.pick.name)}.</div>`:
+ `<h3>¿Quieres que te contactemos?</h3><p class="sub">Déjanos tu correo y tu WhatsApp y te escribimos con tu recomendación y una propuesta para tu marca.</p>
+ <form class="lf" id="leadf" novalidate>
+  <label>Nombre<input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre o el de tu marca"></label>
+  <label>Correo<input type="email" name="correo" autocomplete="email" required placeholder="tucorreo@ejemplo.com"></label>
+  <label>WhatsApp<input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" required placeholder="300 123 4567"></label>
+  <label class="ok"><input type="checkbox" name="ok" required>Autorizo a Redyz a tratar mis datos para contactarme por correo y WhatsApp sobre mi recomendación.</label>
+  <div class="err" id="leaderr" aria-live="polite"></div>
+  <button class="perla dark" type="submit">Quiero que me contacten</button>
+ </form>`;
+ return `<div class="qcontact glass"><div id="leadbox">${left}</div>
+ <div class="qalt"><div class="or">o si prefieres</div>
+  <a class="perla" id="qwa" href="#" target="_blank" rel="noopener">${WA_ICON}Escríbenos por WhatsApp</a>
+  <button class="perla" id="qcall" type="button" aria-expanded="false">${PH_ICON}Agenda tu cotización por llamada</button>
+  <div class="cal" id="qcal" hidden>
+   <small>Elige el día</small><div class="chips" id="cdays">${DIAS.map(d=>`<button type="button" aria-pressed="false">${d}</button>`).join('')}</div>
+   <small>Elige la hora</small><div class="chips" id="chours">${HORAS.map(h=>`<button type="button" aria-pressed="false">${h}</button>`).join('')}</div>
+   <a class="perla dark" id="qcallgo" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar por WhatsApp</a>
+   <p class="muted" style="margin:0;font-size:12.5px">Te confirmamos la hora por WhatsApp. La llamada dura unos 20 minutos.</p>
+  </div>
+ </div></div>`}
+function bindContact(r,msg){
+ const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+ const reco=`${INFO[r.k].title} · Paquete ${r.pick.name}`;
+ document.getElementById('qwa').href=wa(`Hola Redyz, hice la encuesta en su web y me recomendaron ${reco}. Quiero más información.`);
+ const call=document.getElementById('qcall'),cal=document.getElementById('qcal'),go=document.getElementById('qcallgo');
+ let day='',hour='';
+ const upd=()=>{const ok=day&&hour;go.setAttribute('aria-disabled',ok?'false':'true');go.style.opacity=ok?1:.55;
+  go.href=ok?wa(`Hola Redyz, quiero agendar una cotización por llamada para el ${day} a las ${hour}. Me recomendaron ${reco}.`):'#'};
+ call.onclick=()=>{const o=cal.hidden;cal.hidden=!o;call.setAttribute('aria-expanded',o)};
+ const chips=(id,set)=>document.getElementById(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.textContent);upd()});
+ chips('cdays',v=>day=v);chips('chours',v=>hour=v);upd();
+ go.onclick=e=>{if(go.getAttribute('aria-disabled')==='true'){e.preventDefault();cal.querySelector('small').scrollIntoView({block:'nearest'})}};
+ const f=document.getElementById('leadf');if(!f)return;
+ f.onsubmit=async e=>{e.preventDefault();const er=document.getElementById('leaderr');er.textContent='';
+  const d=Object.fromEntries(new FormData(f));const tel=(d.whatsapp||'').replace(/[^\d+]/g,'');
+  if(!/^\S+@\S+\.\S+$/.test(d.correo||''))return er.textContent='Revisa tu correo.';
+  if(tel.replace(/\D/g,'').length<10)return er.textContent='Escribe tu WhatsApp con 10 dígitos.';
+  if(!d.ok)return er.textContent='Para contactarte necesitamos tu autorización.';
+  const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
+  const answers=Q.map(q=>`${q.q} → ${label(q.id)}`).join(' | ');
+  const payload={_subject:`Nuevo contacto del portafolio Redyz: ${d.nombre||d.correo}`,_template:'table',_captcha:'false',Nombre:d.nombre||'',Correo:d.correo,WhatsApp:tel,Recomendacion:`${reco} (${cop(r.pick.price)}/mes)`,Respuestas:answers,Fecha:new Date().toLocaleString('es-CO')};
+  try{const res=await fetch(`https://formsubmit.co/ajax/${LEAD_TO}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+   if(!res.ok)throw 0;leadStore.set({nombre:d.nombre||'',t:Date.now()});
+   document.getElementById('leadbox').innerHTML=`<div class="lsent"><b>¡Listo${d.nombre?', '+esc(d.nombre):''}!</b>Recibimos tus datos. Te contactamos muy pronto por WhatsApp o correo.</div>`}
+  catch(_){btn.disabled=false;btn.textContent='Quiero que me contacten';
+   er.innerHTML=`No pudimos enviar tus datos. <a href="${wa(`Hola Redyz, quiero que me contacten. Nombre: ${d.nombre||''}. Correo: ${d.correo}. WhatsApp: ${tel}. Me recomendaron ${reco}.`)}" target="_blank" rel="noopener">Envíalos por WhatsApp</a>.`}}
+}
 const renderQ=()=>{document.getElementById('qfill').style.width=(qi/Q.length*100)+'%';
  if(qi>=Q.length){const r=recommend();store.set({...A});unlock(r.k,!renderQ.silent);document.getElementById('qstep').textContent='Tu recomendación';
   const msg=`Hola Redyz, deseo adquirir un paquete de contenido. Hice la encuesta y me recomendaron: ${INFO[r.k].title} · ${r.pick.name}. Objetivo: ${label('goal')}. Tiempo: ${label('time')}. Presupuesto: ${label('budget')}.`;
   qbody.innerHTML=`<div class="qres"><div class="qpick ${r.k}"><small>Te recomendamos · nivel ${esc(INFO[r.k].title)}</small><h3>Paquete ${esc(r.pick.name)}</h3><small>${r.pick.total} piezas en total al mes · equipo de ${esc(GEAR[r.k].team)}</small><div class="qp">${cop(r.pick.price)}<small style="display:block;font:400 13px Manrope,sans-serif">al mes</small></div><ul>${r.pick.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
    <div class="qwhy"><h3>Por qué este paquete</h3><ul>${r.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
-   <div class="qacts"><a class="neu solid" href="https://wa.me/573105085540?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Quiero este paquete</a><button class="neu" id="qsee">Ver el paquete</button><button class="neu" id="qagain">Volver a empezar</button></div></div></div>`;
+   <div class="qacts"><a class="neu solid" href="https://wa.me/573105085540?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Quiero este paquete</a><button class="neu" id="qsee">Ver el paquete</button><button class="neu" id="qagain">Volver a empezar</button></div></div></div>
+   ${contactHTML(r)}`;
+  bindContact(r,msg);
   document.getElementById('qagain').onclick=()=>{qi=0;for(const k in A)delete A[k];renderQ()};
   document.getElementById('qsee').onclick=()=>{const bt=blocks.find(b=>b.getAttribute('aria-controls')===r.k);toggle(bt,true)};
   return}
