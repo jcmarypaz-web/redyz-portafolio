@@ -672,14 +672,11 @@ function bindContact(r,msg){
   const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
   const answers=Q.map(q=>`${q.q} → ${label(q.id)}`).join(' | ');
   const payload={_subject:`Nuevo contacto del portafolio Redyz: ${d.nombre||d.correo}`,_template:'table',_captcha:'false',Nombre:d.nombre||'',Correo:d.correo,WhatsApp:tel,Recomendacion:`${reco} (${cop(r.pick.price)}/mes)`,Respuestas:answers,Fecha:new Date().toLocaleString('es-CO')};
-  // envío inmediato en segundo plano (FormSubmit tarda ~10 s en responder)
-  const url=`https://formsubmit.co/ajax/${LEAD_TO}`,body=new URLSearchParams(payload);
-  let ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(url,body)}catch(_){}
-  if(!ok){try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,body});ok=true}catch(_){}}
-  if(ok){leadStore.set({nombre:d.nombre||'',t:Date.now()});setCal(d.nombre,d.correo);
-   document.getElementById('leadbox').innerHTML=`<div class="lsent"><b>¡Listo${d.nombre?', '+esc(d.nombre):''}!</b>Recibimos tus datos. Te contactamos muy pronto por WhatsApp o correo.</div>`}
-  else{btn.disabled=false;btn.textContent='Quiero que me contacten';
-   er.innerHTML=`No pudimos enviar tus datos. <a href="${wa(`Hola Redyz, quiero que me contacten. Nombre: ${d.nombre||''}. Correo: ${d.correo}. WhatsApp: ${tel}. Me recomendaron ${reco}.`)}" target="_blank" rel="noopener">Envíalos por WhatsApp</a>.`}}
+  // envío por WhatsApp (mientras se conecta el correo)
+  const txt=`Hola Redyz, quiero que me contacten.\nNombre: ${d.nombre||'-'}\nCorreo: ${d.correo}\nWhatsApp: ${tel}\nMe recomendaron: ${reco} (${cop(r.pick.price)}/mes)`;
+  window.open(wa(txt),'_blank','noopener');
+  leadStore.set({nombre:d.nombre||'',t:Date.now()});setCal(d.nombre,d.correo);
+  document.getElementById('leadbox').innerHTML=`<div class="lsent"><b>¡Casi listo${d.nombre?', '+esc(d.nombre):''}!</b>Se abrió WhatsApp con tus datos: solo dale enviar y te contactamos muy pronto. <a href="${wa(txt)}" target="_blank" rel="noopener">¿No se abrió? Toca aquí</a>.</div>`}
 }
 const renderQ=()=>{document.getElementById('qfill').style.width=(qi/Q.length*100)+'%';
  if(qi>=Q.length){const r=recommend();store.set({...A});unlock(r.k,!renderQ.silent);document.getElementById('qstep').textContent='Tu recomendación';
