@@ -633,7 +633,7 @@ const recommend=()=>{const B=+A.budget;let L=+A.quality;if(+A.now>=3&&L<1)L=1;if
  return {k,pick,why}};
 
 /* ===== contacto: datos del cliente, WhatsApp y llamada ===== */
-const WA='573105085540',LEAD_TO='redyzlab@gmail.com';
+const WA='573105085540',W3F_KEY='6242dc48-7955-4211-bb6f-d80cbb328918';
 const WA_ICON='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.4z"></path><path d="M9 8.6c0 3.3 2.8 6.4 6.3 6.4l1.1-1.4-1.9-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-1.9z"></path></svg>';
 const PH_ICON='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 const leadStore={get(){try{return JSON.parse(localStorage.getItem('redyz_lead')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('redyz_lead',JSON.stringify(v))}catch(e){}}};
@@ -670,13 +670,16 @@ function bindContact(r,msg){
   if(tel.replace(/\D/g,'').length<10)return er.textContent='Escribe tu WhatsApp con 10 dígitos.';
   if(!d.ok)return er.textContent='Para contactarte necesitamos tu autorización.';
   const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
-  const answers=Q.map(q=>`${q.q} → ${label(q.id)}`).join(' | ');
-  const payload={_subject:`Nuevo contacto del portafolio Redyz: ${d.nombre||d.correo}`,_template:'table',_captcha:'false',Nombre:d.nombre||'',Correo:d.correo,WhatsApp:tel,Recomendacion:`${reco} (${cop(r.pick.price)}/mes)`,Respuestas:answers,Fecha:new Date().toLocaleString('es-CO')};
-  // envío por WhatsApp (mientras se conecta el correo)
   const txt=`Hola Redyz, quiero que me contacten.\nNombre: ${d.nombre||'-'}\nCorreo: ${d.correo}\nWhatsApp: ${tel}\nMe recomendaron: ${reco} (${cop(r.pick.price)}/mes)`;
-  window.open(wa(txt),'_blank','noopener');
-  leadStore.set({nombre:d.nombre||'',t:Date.now()});setCal(d.nombre,d.correo);
-  document.getElementById('leadbox').innerHTML=`<div class="lsent"><b>¡Casi listo${d.nombre?', '+esc(d.nombre):''}!</b>Se abrió WhatsApp con tus datos: solo dale enviar y te contactamos muy pronto. <a href="${wa(txt)}" target="_blank" rel="noopener">¿No se abrió? Toca aquí</a>.</div>`}
+  const payload={access_key:W3F_KEY,subject:`Nuevo contacto del portafolio Redyz: ${d.nombre||d.correo}`,from_name:'Portafolio Redyz',replyto:d.correo,Nombre:d.nombre||'-',Correo:d.correo,WhatsApp:tel,Recomendacion:`${reco} (${cop(r.pick.price)}/mes)`,Respuestas:Q.map(q=>`${q.q} → ${label(q.id)}`).join('\n'),Fecha:new Date().toLocaleString('es-CO')};
+  let ok=false;
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+   const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ctl.signal});
+   clearTimeout(tm);const j=await res.json().catch(()=>({}));ok=res.ok&&j.success!==false}catch(_){}
+  if(ok){leadStore.set({nombre:d.nombre||'',t:Date.now()});setCal(d.nombre,d.correo);
+   document.getElementById('leadbox').innerHTML=`<div class="lsent"><b>¡Listo${d.nombre?', '+esc(d.nombre):''}!</b>Recibimos tus datos. Te contactamos muy pronto por WhatsApp o correo.</div>`}
+  else{btn.disabled=false;btn.textContent='Quiero que me contacten';
+   er.innerHTML=`No pudimos enviar tus datos. <a href="${wa(txt)}" target="_blank" rel="noopener">Envíalos por WhatsApp</a>.`}}
 }
 const renderQ=()=>{document.getElementById('qfill').style.width=(qi/Q.length*100)+'%';
  if(qi>=Q.length){const r=recommend();store.set({...A});unlock(r.k,!renderQ.silent);document.getElementById('qstep').textContent='Tu recomendación';
