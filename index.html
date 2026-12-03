@@ -91,7 +91,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .brands{overflow:hidden;padding:22px 0;margin-top:18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:16px;width:max-content;animation:roll 50s linear infinite}
 .brand{flex:none;min-width:170px;height:76px;display:grid;place-items:center;padding:0 22px;border-radius:18px;font:600 16px Unbounded,sans-serif;color:var(--soft);white-space:nowrap}
-.brand img{max-height:48px;max-width:160px;width:auto;height:auto;display:block}
+.brand img{max-height:54px;max-width:170px;width:auto;height:auto;display:block}
 @keyframes roll{to{transform:translateX(-50%)}}
 .tabs{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .panel{margin-top:34px}
@@ -417,8 +417,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 /* ====== DATOS: equipo, logos, testimonios y métricas ====== */
 const TEAM=[]; /* {name,role,photo} cuando haya fotos del equipo */
-const LOGOS={'LookMe Studio':'logos/lookme.png','SM Lash Academy':'logos/sm-lash-academy.png','SM Tienda Lash':'logos/sm-tienda-lash.png','Kathe Vásquez Studio':'logos/kathe-vasquez-studio.png','Queen Insumos':'logos/queen-insumos.png','Force Company':'logos/force.png','Skål Sport Bar':'logos/skal.png'};
-const BRANDS=['LookMe Studio','SM Lash Academy','Skål Sport Bar','SM Tienda Lash','Kathe Vásquez Studio','Queen Insumos','Force Company','SM Sara Lash','Zona Digital','Castillo Rosado','Importadora Sofimar','Centro Estético Isabela Ruiz','VM Lash','Barbie Lash'].filter(n=>LOGOS[n]).map(n=>({name:n,logo:LOGOS[n]}));
+const LOGOS={'LookMe Studio':'logos/lookme.png','SM Lash Academy':'logos/sm-lash-academy.png','SM Tienda Lash':'logos/sm-tienda-lash.png','Kathe Vásquez Studio':'logos/kathe-vasquez-studio.png','Queen Insumos':'logos/queen-insumos.png','Force Company':'logos/force.png','Skål Sport Bar':'logos/skal.png','SM Sara Lash':'logos/sm-sara-lash.png','SMERA':'logos/smera.png','Zona Digital':'logos/zona-digital.png'};
+const BRANDS=['LookMe Studio','SM Sara Lash','Skål Sport Bar','SM Lash Academy','Zona Digital','Kathe Vásquez Studio','SMERA','Queen Insumos','SM Tienda Lash','Force Company','Castillo Rosado','Importadora Sofimar','Centro Estético Isabela Ruiz','VM Lash','Barbie Lash'].filter(n=>LOGOS[n]).map(n=>({name:n,logo:LOGOS[n]}));
 const PLANS={
  organico:[
   {name:'Mini',price:790000,total:64,items:['4 piezas de contenido entre videos y carruseles','3 historias diarias de lunes a viernes']},
