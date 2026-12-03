@@ -654,26 +654,15 @@ function contactHTML(r){
  return `<div class="qcontact glass"><div id="leadbox">${left}</div>
  <div class="qalt"><div class="or">o si prefieres</div>
   <a class="perla" id="qwa" href="#" target="_blank" rel="noopener">${WA_ICON}Escríbenos por WhatsApp</a>
-  <button class="perla" id="qcall" type="button" aria-expanded="false">${PH_ICON}Agenda tu cotización por llamada</button>
-  <div class="cal" id="qcal" hidden>
-   <small>Elige el día</small><div class="chips" id="cdays">${DIAS.map(d=>`<button type="button" aria-pressed="false">${d}</button>`).join('')}</div>
-   <small>Elige la hora</small><div class="chips" id="chours">${HORAS.map(h=>`<button type="button" aria-pressed="false">${h}</button>`).join('')}</div>
-   <a class="perla dark" id="qcallgo" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar por WhatsApp</a>
-   <p class="muted" style="margin:0;font-size:12.5px">Te confirmamos la hora por WhatsApp. La llamada dura unos 20 minutos.</p>
-  </div>
+  <a class="perla" id="qcall" href="https://calendly.com/redyzlab/asesoria-inicial-gratuita" target="_blank" rel="noopener">${PH_ICON}Agenda tu cotización por llamada</a>
+  <p class="muted" style="margin:0;font-size:12.5px;text-align:center">Asesoría inicial gratuita: eliges el día y la hora en el calendario.</p>
  </div></div>`}
 function bindContact(r,msg){
  const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
  const reco=`${INFO[r.k].title} · Paquete ${r.pick.name}`;
  document.getElementById('qwa').href=wa(`Hola Redyz, hice la encuesta en su web y me recomendaron ${reco}. Quiero más información.`);
- const call=document.getElementById('qcall'),cal=document.getElementById('qcal'),go=document.getElementById('qcallgo');
- let day='',hour='';
- const upd=()=>{const ok=day&&hour;go.setAttribute('aria-disabled',ok?'false':'true');go.style.opacity=ok?1:.55;
-  go.href=ok?wa(`Hola Redyz, quiero agendar una cotización por llamada para el ${day} a las ${hour}. Me recomendaron ${reco}.`):'#'};
- call.onclick=()=>{const o=cal.hidden;cal.hidden=!o;call.setAttribute('aria-expanded',o)};
- const chips=(id,set)=>document.getElementById(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.textContent);upd()});
- chips('cdays',v=>day=v);chips('chours',v=>hour=v);upd();
- go.onclick=e=>{if(go.getAttribute('aria-disabled')==='true'){e.preventDefault();cal.querySelector('small').scrollIntoView({block:'nearest'})}};
+ const CAL='https://calendly.com/redyzlab/asesoria-inicial-gratuita',call=document.getElementById('qcall');
+ const setCal=(n,e)=>{const u=new URL(CAL);if(n)u.searchParams.set('name',n);if(e)u.searchParams.set('email',e);call.href=u.toString()};
  const f=document.getElementById('leadf');if(!f)return;
  f.onsubmit=async e=>{e.preventDefault();const er=document.getElementById('leaderr');er.textContent='';
   const d=Object.fromEntries(new FormData(f));const tel=(d.whatsapp||'').replace(/[^\d+]/g,'');
@@ -684,7 +673,7 @@ function bindContact(r,msg){
   const answers=Q.map(q=>`${q.q} → ${label(q.id)}`).join(' | ');
   const payload={_subject:`Nuevo contacto del portafolio Redyz: ${d.nombre||d.correo}`,_template:'table',_captcha:'false',Nombre:d.nombre||'',Correo:d.correo,WhatsApp:tel,Recomendacion:`${reco} (${cop(r.pick.price)}/mes)`,Respuestas:answers,Fecha:new Date().toLocaleString('es-CO')};
   try{const res=await fetch(`https://formsubmit.co/ajax/${LEAD_TO}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
-   if(!res.ok)throw 0;leadStore.set({nombre:d.nombre||'',t:Date.now()});
+   if(!res.ok)throw 0;leadStore.set({nombre:d.nombre||'',t:Date.now()});setCal(d.nombre,d.correo);
    document.getElementById('leadbox').innerHTML=`<div class="lsent"><b>¡Listo${d.nombre?', '+esc(d.nombre):''}!</b>Recibimos tus datos. Te contactamos muy pronto por WhatsApp o correo.</div>`}
   catch(_){btn.disabled=false;btn.textContent='Quiero que me contacten';
    er.innerHTML=`No pudimos enviar tus datos. <a href="${wa(`Hola Redyz, quiero que me contacten. Nombre: ${d.nombre||''}. Correo: ${d.correo}. WhatsApp: ${tel}. Me recomendaron ${reco}.`)}" target="_blank" rel="noopener">Envíalos por WhatsApp</a>.`}}
