@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#F7F6FA">
 <title>Redyz · Portafolio de contenido</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,12 +17,12 @@
    COLOUR+TYPE: blanco #f8f8f4, tinta #1d1e1a, oliva, amarillo, lila a baja opacidad; Unbounded + Manrope (tipografía de los carruseles Redyz).
    LAYOUT: bento grid de vidrio, botones neumórficos, tres opciones en pestañas, resultados al final. */
 :root{color-scheme:light only;
-  --bg:light-dark(#FAF9FD,#141512);--ink:light-dark(#1d1e1a,#f1f0ea);--soft:light-dark(#5b5d55,#b9b8ae);--faint:light-dark(#8a8c82,#8b8a80);
+  --bg:#FAF9FD;--ink:#1d1e1a;--soft:#5b5d55;--faint:#8a8c82;
   --olive:#7f8c4c;--yellow:#f2d35b;--lilac:#b7a3ea;
-  --glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));--glass2:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.1));
-  --line:light-dark(rgba(29,30,26,.1),rgba(241,240,234,.12));
-  --nl:light-dark(#ffffff,#1d1e1a);--nd:light-dark(#DDD8EA,#0a0b09);
-  --dark:light-dark(#1d1e1a,#f1f0ea);--darkink:light-dark(#f8f8f4,#141512)}
+  --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.78);
+  --line:rgba(29,30,26,.1);
+  --nl:#ffffff;--nd:#DDD8EA;
+  --dark:#1d1e1a;--darkink:#f8f8f4}
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -39,7 +41,7 @@ p{margin:0}a{color:inherit}
 .o2{width:40vw;height:40vw;right:-8vw;top:4vh;background:#D9CCF8;opacity:.6}
 .o3{width:36vw;height:36vw;left:30vw;top:46vh;background:#C8F0EC;opacity:.6}
 .o4{width:30vw;height:30vw;right:6vw;top:110vh;background:#FBE7C6;opacity:.45}
-.glass{background:linear-gradient(150deg,var(--glass2),var(--glass));backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.1));box-shadow:0 1px 0 light-dark(#fff,rgba(255,255,255,.06)) inset,0 24px 48px -28px light-dark(rgba(60,62,40,.28),rgba(0,0,0,.6));border-radius:26px}
+.glass{background:linear-gradient(150deg,var(--glass2),var(--glass));backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 #fff inset,0 24px 48px -28px rgba(60,62,40,.28);border-radius:26px}
 .neu{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;font:600 15px Unbounded,Manrope,sans-serif;color:var(--ink);background:var(--bg);text-decoration:none;cursor:pointer;box-shadow:6px 6px 14px var(--nd),-6px -6px 14px var(--nl);transition:box-shadow .2s,transform .2s}
 .neu:hover{transform:translateY(-1px)}
 .neu:active,.neu[aria-selected=true]{box-shadow:inset 4px 4px 10px var(--nd),inset -4px -4px 10px var(--nl)}
@@ -55,8 +57,8 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .hero h1{font-size:clamp(38px,5.4vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.025em}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#6B6876}
 .htitle{display:flex;flex-direction:column;margin-top:18px;color:#3B3355}
-.htitle .h-a{font-size:clamp(32px,4.2vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.h-glass{font-size:clamp(56px,8.2vw,108px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:.06em;padding-bottom:.06em;background:linear-gradient(180deg,#FFFFFF 0%,#DCD8EA 38%,#9893B0 52%,#EEECF6 70%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(120,110,150,.28)) drop-shadow(0 1px 0 rgba(90,90,105,.45))}
+.htitle .h-a{font-size:clamp(24px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.h-glass{font-size:clamp(40px,6.1vw,86px);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:.1em;padding:.04em .02em .1em;color:#000;filter:url(#vidrio);white-space:nowrap}
 .h-script{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:1;color:#8A8497;margin-top:-.12em;letter-spacing:0}
 .h-holo{background:linear-gradient(100deg,#E48DBF 0%,#A68BEF 40%,#5BC3BF 75%,#E48DBF 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 9s ease-in-out infinite}
 @keyframes holo{50%{background-position:100% 0}}
@@ -98,7 +100,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .panel[hidden]{display:none}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
 .plan{padding:30px;display:flex;flex-direction:column;gap:14px}
-.plan.hot{background:linear-gradient(150deg,light-dark(rgba(242,211,91,.42),rgba(242,211,91,.16)),var(--glass))}
+.plan.hot{background:linear-gradient(150deg,rgba(242,211,91,.42),var(--glass))}
 .plan .price span{display:block;margin-top:4px}
 .plan{container-type:inline-size}
 .pkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
@@ -139,7 +141,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .quote .who{display:flex;align-items:center;gap:12px}
 .quote .who .avatar{width:46px;border-radius:50%;font-size:9px}
 .total{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px}
-.total .hero-num{padding:40px;background:linear-gradient(140deg,light-dark(rgba(183,163,234,.4),rgba(183,163,234,.16)),light-dark(rgba(127,140,76,.22),rgba(127,140,76,.12)))}
+.total .hero-num{padding:40px;background:linear-gradient(140deg,rgba(183,163,234,.4),rgba(127,140,76,.22))}
 .hero-num .big{font-size:clamp(44px,6.2vw,84px)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:24px}
 .kpis div{display:flex;flex-direction:column}.kpis b{font:700 20px Unbounded,sans-serif;white-space:nowrap}.kpis span{font-size:13px;color:var(--soft)}
@@ -183,7 +185,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .gitems ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .gitems li{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--bg);box-shadow:3px 3px 8px var(--nd),-3px -3px 8px var(--nl)}
 @media(max-width:600px){.gear{grid-template-columns:1fr;gap:16px}.gteam{border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}}
-.ads{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,56px);background:linear-gradient(140deg,light-dark(rgba(183,163,234,.38),rgba(183,163,234,.14)),light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05)) 55%,light-dark(rgba(127,140,76,.28),rgba(127,140,76,.12)))}
+.ads{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,56px);background:linear-gradient(140deg,rgba(183,163,234,.38),rgba(255,255,255,.7) 55%,rgba(127,140,76,.28))}
 @media(max-width:860px){.ads{grid-template-columns:1fr}}
 .ads-note{margin-top:16px;display:inline-block;font-size:14px;font-weight:600;padding:10px 16px;border-radius:16px;background:var(--bg);box-shadow:inset 3px 3px 8px var(--nd),inset -3px -3px 8px var(--nl)}
 .ads-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -215,7 +217,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .r3 .pr b,.r4 .pr b{font-size:12px}.pstats span{font-size:10px}
 .r3 .pwho,.r4 .pwho{display:none}.r4 .pr{display:none}.pwho{font-size:12px;padding:0 4px 4px}}
 .quiz-band{padding-top:0}
-.qcta{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(26px,4vw,44px);background:linear-gradient(130deg,light-dark(rgba(242,211,91,.35),rgba(242,211,91,.12)),light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05)) 50%,light-dark(rgba(183,163,234,.35),rgba(183,163,234,.12)))}
+.qcta{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(26px,4vw,44px);background:linear-gradient(130deg,rgba(242,211,91,.35),rgba(255,255,255,.7) 50%,rgba(183,163,234,.35))}
 .qcta>div{flex:1 1 420px}
 .quiz{margin-top:20px;padding:clamp(24px,4vw,44px);animation:open .5s cubic-bezier(.2,.8,.2,1)}
 .qhead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
@@ -264,7 +266,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .ritem{display:grid;grid-template-columns:var(--mw) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;padding:14px;border-radius:28px;animation:float 7s ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .ritem .poster{border-radius:20px}
-.tier1 .ritem{--mw:min(330px,44vw);padding:20px;background:linear-gradient(140deg,light-dark(rgba(242,211,91,.42),rgba(242,211,91,.14)),light-dark(rgba(183,163,234,.35),rgba(183,163,234,.12)))}
+.tier1 .ritem{--mw:min(330px,44vw);padding:20px;background:linear-gradient(140deg,rgba(242,211,91,.42),rgba(183,163,234,.35))}
 .tier2 .ritem{--mw:min(230px,40vw)}
 .tier3 .ritem{--mw:130px}
 .rpos{font:700 15px Unbounded,sans-serif;color:var(--soft)}
@@ -291,6 +293,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lb-head .eyebrow{margin:0;text-align:center;white-space:nowrap}
 .lb-line{flex:0 1 120px;height:1px;background:linear-gradient(90deg,transparent,#B8A9D6,transparent)}
 .logoband .track{animation-duration:42s}
+@media(max-width:700px){.h-glass{filter:url(#vidrioS)}}
 .logoband .brand{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 1px,transparent 1px 6px),linear-gradient(160deg,#EFEEF4,#E3E1EB);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -6px 14px rgba(140,130,175,.12),0 18px 30px -22px rgba(80,70,120,.45)}
 @media(max-width:600px){.lb-line{flex-basis:28px}.lb-head .eyebrow{white-space:normal;font-size:11px}.brand{min-width:150px;height:80px}.brand img{max-height:54px;max-width:160px}}
 .logoband:hover .track{animation-play-state:paused}
@@ -307,6 +310,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="vidrio" x="-8%" y="-25%" width="116%" height="160%" color-interpolation-filters="sRGB">
+ <feMorphology in="SourceAlpha" operator="erode" radius="1.1" result="er"/>
+ <feComposite in="SourceAlpha" in2="er" operator="out" result="edge"/>
+ <feFlood flood-color="#5F5880"/><feComposite in2="edge" operator="in" result="ol"/>
+ <feFlood flood-color="#EFEEF6"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dx="-1.5" dy="-3" result="bo"/>
+ <feComposite in="SourceAlpha" in2="bo" operator="out" result="inner"/>
+ <feGaussianBlur in="inner" stdDeviation="1.4" result="innerb"/>
+ <feFlood flood-color="#8C86B2" flood-opacity=".9"/><feComposite in2="innerb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="innerc"/>
+ <feMorphology in="SourceAlpha" operator="erode" radius="2.8" result="er2"/>
+ <feComposite in="er" in2="er2" operator="out"/><feGaussianBlur stdDeviation=".7" result="rimA"/>
+ <feFlood flood-color="#FFFFFF" flood-opacity=".95"/><feComposite in2="rimA" operator="in" result="rim"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="hb"/>
+ <feSpecularLighting in="hb" surfaceScale="5" specularConstant="1.15" specularExponent="30" lighting-color="#FFFFFF" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>
+ <feComposite in="sp" in2="er" operator="in" result="spec"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7" result="ds0"/>
+ <feFlood flood-color="#6E6496" flood-opacity=".26"/><feComposite in2="ds0" operator="in" result="ds"/>
+ <feMerge><feMergeNode in="ds"/><feMergeNode in="body"/><feMergeNode in="innerc"/><feMergeNode in="rim"/><feMergeNode in="spec"/><feMergeNode in="ol"/></feMerge>
+</filter>
+<filter id="vidrioS" x="-8%" y="-25%" width="116%" height="160%" color-interpolation-filters="sRGB">
+ <feMorphology in="SourceAlpha" operator="erode" radius=".7" result="er"/>
+ <feComposite in="SourceAlpha" in2="er" operator="out" result="edge"/>
+ <feFlood flood-color="#5F5880"/><feComposite in2="edge" operator="in" result="ol"/>
+ <feFlood flood-color="#EFEEF6"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="-1" dy="-1.8" result="bo"/>
+ <feComposite in="SourceAlpha" in2="bo" operator="out" result="inner"/>
+ <feGaussianBlur in="inner" stdDeviation=".9" result="innerb"/>
+ <feFlood flood-color="#8C86B2" flood-opacity=".75"/><feComposite in2="innerb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="innerc"/>
+ <feMorphology in="SourceAlpha" operator="erode" radius="1.7" result="er2"/>
+ <feComposite in="er" in2="er2" operator="out"/><feGaussianBlur stdDeviation=".5" result="rimA"/>
+ <feFlood flood-color="#FFFFFF" flood-opacity=".95"/><feComposite in2="rimA" operator="in" result="rim"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="hb"/>
+ <feSpecularLighting in="hb" surfaceScale="3.5" specularConstant="1.15" specularExponent="30" lighting-color="#FFFFFF" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>
+ <feComposite in="sp" in2="er" operator="in" result="spec"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4" result="ds0"/>
+ <feFlood flood-color="#6E6496" flood-opacity=".26"/><feComposite in2="ds0" operator="in" result="ds"/>
+ <feMerge><feMergeNode in="ds"/><feMergeNode in="body"/><feMergeNode in="innerc"/><feMergeNode in="rim"/><feMergeNode in="spec"/><feMergeNode in="ol"/></feMerge>
+</filter></svg>
 <div class="gridfx" aria-hidden="true"></div>
 <div class="mesh" aria-hidden="true"><div class="orb o1" data-speed=".12"></div><div class="orb o2" data-speed="-.08"></div><div class="orb o3" data-speed=".18"></div><div class="orb o4" data-speed="-.14"></div></div>
 
@@ -319,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="wrap hero">
   <div>
     <p class="eyebrow">Redyz · Laboratorio creativo</p>
-    <h1 class="htitle"><span class="h-a">Convierte</span><span class="h-glass">miradas</span><span class="h-script">en clientes</span></h1>
+    <h1 class="htitle"><span class="h-a">Haz que tu negocio sea</span><span class="h-glass">reconocido</span><span class="h-script">y elegido</span></h1>
     <p class="lead">Creamos, grabamos y editamos contenido con estrategia para que tu marca se vea, se sienta y venda.</p>
     <div class="actions"><a class="neu solid" href="#diagnostico">Empezar la encuesta ↓</a></div>
   </div>
