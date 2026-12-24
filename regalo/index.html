@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redyz · Ruleta de regalos</title>
+<meta name="description" content="Gira la ruleta de Redyz y llévate un regalo para tu marca. Disponible hasta el 30 de diciembre.">
+<meta property="og:title" content="Redyz tiene un regalo para ti"><meta property="og:description" content="Gira la ruleta y descubre qué se gana tu marca. Hasta el 30 de diciembre."><meta property="og:image" content="https://jcmarypaz-web.github.io/redyz-portafolio/regalo/og.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF9FD"><link rel="icon" href="orn-cincuenta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light only;--bg:#FAF9FD;--ink:#1d1b24;--soft:#5b5a66;--line:#DDD8EA;--lila:#6F6596}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;margin:0;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}p{margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:600}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lila);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(56px,8vw,104px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:8px 26px;border:0;border-radius:99px;font:600 15px/1.25 Unbounded,sans-serif;text-decoration:none;background:var(--ink);color:#f8f8f4;box-shadow:0 16px 28px -14px rgba(40,30,80,.6)}
+.btn.sec{background:var(--bg);color:var(--ink);box-shadow:5px 5px 12px var(--line),-5px -5px 12px #fff}.btn:disabled{opacity:.5;cursor:default}
+.in{min-height:50px;width:100%;border:0;border-radius:99px;padding:0 20px;background:#fff;box-shadow:inset 3px 3px 8px var(--line),inset -3px -3px 8px #fff,0 0 0 1px rgba(150,135,200,.25)}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.58));border:1px solid #fff;box-shadow:0 1px 0 #fff inset,0 24px 48px -24px rgba(90,80,140,.4)}
+.lead{color:var(--soft);max-width:54ch}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="vidrio" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="erode" radius="1.1" result="er"/><feComposite in="SourceAlpha" in2="er" operator="out" result="edge"/>
+<feFlood flood-color="#5F5880"/><feComposite in2="edge" operator="in" result="ol"/><feFlood flood-color="#EFEEF6"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dx="-1.5" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="inner"/>
+<feGaussianBlur in="inner" stdDeviation="1.4" result="innerb"/><feFlood flood-color="#8C86B2" flood-opacity="0.9"/><feComposite in2="innerb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="innerc"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="2.8" result="er2"/><feComposite in="er" in2="er2" operator="out"/><feGaussianBlur stdDeviation="0.7" result="rimA"/>
+<feFlood flood-color="#FFF" flood-opacity=".95"/><feComposite in2="rimA" operator="in" result="rim"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="hb"/><feSpecularLighting in="hb" surfaceScale="5" specularConstant="1.15" specularExponent="30" lighting-color="#FFF" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting><feComposite in="sp" in2="er" operator="in" result="spec"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7" result="ds0"/><feFlood flood-color="#6E6496" flood-opacity=".26"/><feComposite in2="ds0" operator="in" result="ds"/>
+<feMerge><feMergeNode in="ds"/><feMergeNode in="body"/><feMergeNode in="innerc"/><feMergeNode in="rim"/><feMergeNode in="spec"/><feMergeNode in="ol"/></feMerge></filter><filter id="vidrioS" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="er"/><feComposite in="SourceAlpha" in2="er" operator="out" result="edge"/>
+<feFlood flood-color="#5F5880"/><feComposite in2="edge" operator="in" result="ol"/><feFlood flood-color="#EFEEF6"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="-1" dy="-1.8" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="inner"/>
+<feGaussianBlur in="inner" stdDeviation="0.9" result="innerb"/><feFlood flood-color="#8C86B2" flood-opacity="0.75"/><feComposite in2="innerb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="innerc"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="1.7" result="er2"/><feComposite in="er" in2="er2" operator="out"/><feGaussianBlur stdDeviation="0.5" result="rimA"/>
+<feFlood flood-color="#FFF" flood-opacity=".95"/><feComposite in2="rimA" operator="in" result="rim"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="hb"/><feSpecularLighting in="hb" surfaceScale="3.5" specularConstant="1.15" specularExponent="30" lighting-color="#FFF" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting><feComposite in="sp" in2="er" operator="in" result="spec"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4" result="ds0"/><feFlood flood-color="#6E6496" flood-opacity=".26"/><feComposite in2="ds0" operator="in" result="ds"/>
+<feMerge><feMergeNode in="ds"/><feMergeNode in="body"/><feMergeNode in="innerc"/><feMergeNode in="rim"/><feMergeNode in="spec"/><feMergeNode in="ol"/></feMerge></filter></svg>
+<style>
+.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(rgba(150,135,200,.09) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(150,135,200,.09) 1px,transparent 1px) 0 0/64px 64px,radial-gradient(60vmax 55vmax at 16% 16%,#E4DDF6,transparent 68%),radial-gradient(55vmax 50vmax at 92% 82%,#F6EBF1,transparent 68%),var(--bg)}
+.fondo i{position:absolute;top:-8vh;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 6%,#F5F2FB 40%,#D3CBE7 82%,#B9B0D6);animation:cae linear infinite}@keyframes cae{to{transform:translate(18px,118vh)}}
+nav{position:sticky;top:0;z-index:20;padding:12px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 24px;border-radius:99px;background:rgba(255,255,255,.86)}
+.bar b{font:700 19px Unbounded,sans-serif;letter-spacing:.02em}.bar div{display:flex;gap:22px;font-size:15px}.bar div a{color:var(--soft);text-decoration:none;padding:10px 0}.bar .btn{min-height:46px;padding:0 22px;font-size:14px}
+@media(max-width:760px){.bar div{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,64px);align-items:center;padding-top:14px;padding-bottom:40px;min-height:calc(100svh - 90px)}
+.ti{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.eye{font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#6B6876}
+h1{display:flex;flex-direction:column;align-items:center}
+h1 span{font-size:clamp(23px,2.9vw,38px);font-weight:700}
+h1 .v{font-size:clamp(66px,9.4vw,136px);font-weight:600;line-height:1.05;letter-spacing:-.045em;color:#000;filter:url(#vidrio);padding:.02em .1em .14em;white-space:nowrap}
+.jug{display:flex;flex-direction:column;align-items:center;gap:12px}
+.rueda{position:relative;width:min(100%,60svh,540px);min-width:270px;aspect-ratio:1;margin-top:60px}
+.rueda svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;pointer-events:none}#gira{will-change:transform}
+#mono{inset:auto!important;left:50%!important;top:-17%!important;width:30%!important;height:26%!important;margin-left:-15%;transform-origin:50% 30%}
+#f{width:min(100%,480px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:10px}
+.msg{min-height:24px;text-align:center;font-size:15px;color:#8A3355;font-weight:600}
+.acep{font-size:14px;color:var(--soft);text-align:center;max-width:44ch}.acep a{color:var(--ink)}
+.prueba{font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;background:#fff;color:var(--lila);text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.ti{gap:10px}.ti .btn{display:none}.ti .lead{font-size:16px}.rueda{width:min(100%,440px)}}
+</style>
+<div class="fondo" id="fondo" aria-hidden="true"></div>
+<nav><div class="w"><div class="bar glass"><b>REDYZ</b><div><a href="#regalos">Regalos</a><a href="#redimir">Cómo reclamar</a><a href="#condiciones">Condiciones</a></div><a class="btn" href="#jugar">Girar</a></div></div></nav>
+
+<header class="w hero" id="jugar">
+  <div class="ti"><p class="eye">Redyz · Laboratorio creativo</p>
+    <h1><span>Gira la ruleta y llévate un</span><span class="v">regalo</span><span>para tu marca</span></h1>
+    <p class="lead">Aquí todos ganan. Para reclamar tu premio, sube tu bono a una historia etiquetándonos y envíanoslo por WhatsApp hasta el 30 de diciembre.</p>
+    <a class="btn" href="#regalos">Ver los regalos</a></div>
+  <div class="jug">
+    <span class="prueba" id="chip" hidden></span>
+    <div class="rueda">
+      <svg id="gira" viewBox="-200 -200 400 400" role="img" aria-label="Ruleta con cuatro regalos: edición de un video, edición de un carrusel, pack de 5 historias y 50 por ciento de descuento"></svg>
+      <svg viewBox="-200 -200 400 400" aria-hidden="true"><defs>
+        <radialGradient id="cu" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#8C86B2" stop-opacity=".16"/><stop offset="1" stop-color="#6E6496" stop-opacity=".34"/></radialGradient>
+        <linearGradient id="hi" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="bo" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#F3F0FA"/><stop offset=".85" stop-color="#CFC8E3"/><stop offset="1" stop-color="#A9A1C8"/></radialGradient></defs>
+        <circle r="180" fill="url(#cu)"/><path d="M-168 -40A172 172 0 0 1 60 -162C-20 -150 -96 -110 -128 -30C-136 -12 -170 -14 -168 -40Z" fill="url(#hi)" opacity=".28"/>
+        <path d="M-70 158A173 173 0 0 0 128 116" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <circle r="42" cy="4" fill="#6E6496" opacity=".25"/><circle r="40" fill="url(#bo)" stroke="#fff" stroke-width="2"/><g filter="url(#vidrioS)" transform="scale(.44)"><path d="M0 37C-60 0 -38 -38 -16 -35C-7 -34 -2 -28 0 -21C2 -28 7 -34 16 -35C38 -38 60 0 0 37Z"/></g></svg>
+      <svg id="mono" viewBox="-92 -56 184 160" aria-hidden="true"><path d="M-11 66L11 66L0 98Z" fill="#1d1b24"/><g filter="url(#vidrio)"><path d="M-6 6C-22 26 -40 48 -52 74L-38 70L-30 82C-22 56 -8 32 2 10Z"/><path d="M6 6C22 26 40 48 52 74L38 70L30 82C22 56 8 32 -2 10Z"/>
+<path d="M-4 0C-26 -34 -66 -44 -78 -28C-88 -12 -78 22 -58 26C-40 28 -18 14 -4 4Z"/><path d="M4 0C26 -34 66 -44 78 -28C88 -12 78 22 58 26C40 28 18 14 4 4Z"/></g>
+<g fill="none" stroke="#8C86B2" stroke-linecap="round" stroke-width="1.6" opacity=".75"><path d="M-12 -2C-30 -14 -48 -20 -60 -16M-12 4C-28 8 -42 12 -54 10M12 -2C30 -14 48 -20 60 -16M12 4C28 8 42 12 54 10"/></g>
+<g filter="url(#vidrio)"><rect x="-13" y="-13" width="26" height="28" rx="11"/></g></svg>
+    </div>
+    <form id="f"><input class="in" id="usuario" aria-label="Usuario de Instagram" placeholder="@usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"><button class="btn" id="girar">Girar</button></form>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="acep">Al girar aceptas las <a href="#condiciones">condiciones</a> y que usemos tu usuario solo para entregarte el premio.</p>
+  </div>
+</header>
+
+<style>
+.reg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:96px}
+.reg article{border-radius:32px;padding:118px 20px 28px;text-align:center;position:relative}
+.reg img{position:absolute;left:50%;top:-66px;width:154px;height:auto;margin-left:-77px}
+.reg h3{font-size:20px;font-weight:600}.reg p{color:var(--soft);font-size:16px;margin-top:10px}
+.reg .osc{background:linear-gradient(160deg,#35304a,#1d1b24 70%);color:#f8f8f4;border-color:#4a4462}.reg .osc p{color:#D9D4E8}
+@media(max-width:980px){.reg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:90px}}
+@media(max-width:420px){.reg{gap:12px;row-gap:86px}.reg article{padding:104px 12px 22px;border-radius:26px}.reg h3{font-size:16px}.reg p{font-size:15px}.reg img{width:134px;margin-left:-67px;top:-56px}}
+</style>
+<section class="band" id="regalos"><div class="w"><h2>Lo que puedes ganar</h2><p class="lead" style="margin-top:14px">La ruleta decide cuál de estos regalos es para tu marca.</p>
+  <div class="reg">
+    <article class="glass"><img src="orn-video.png" alt="" width="416" height="528"><h3>Edición de un video</h3><p>Gratis. Tú pones las tomas y nosotros lo editamos.</p></article>
+    <article class="glass"><img src="orn-carrusel.png" alt="" width="416" height="528"><h3>Edición de un carrusel</h3><p>Gratis, con el estilo de tu marca.</p></article>
+    <article class="glass"><img src="orn-historias.png" alt="" width="416" height="528"><h3>Pack de 5 historias</h3><p>Gratis, listas para publicar.</p></article>
+    <article class="glass osc"><img src="orn-cincuenta.png" alt="" width="416" height="528"><h3>50 % de descuento</h3><p>En un servicio. Sale una vez cada <span class="ca">25</span> participantes.</p></article>
+  </div></div></section>
+
+<style>
+.como{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
+.cel{position:relative;width:min(100%,320px);margin:0 auto;padding:10px;border-radius:44px;background:var(--ink);box-shadow:0 40px 70px -34px rgba(50,40,100,.7);transform:rotate(-3deg)}
+.cel img{display:block;width:100%;height:auto;border-radius:34px}
+.cel span{position:absolute;left:0;right:0;top:73.1%;transform:translateY(-50%);text-align:center;font:600 17px Unbounded,sans-serif;color:#8A8497}
+ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+ol li{border-radius:26px;padding:20px 22px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+ol li>b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 17px Unbounded,sans-serif;background:var(--bg);box-shadow:4px 4px 10px var(--line),-4px -4px 10px #fff}
+ol h3{font-size:18px;font-weight:600;line-height:1.25}ol p{color:var(--soft);font-size:16px;margin-top:4px}
+ol li.f{background:linear-gradient(160deg,#35304a,#1d1b24 70%);color:#f8f8f4;border-color:#4a4462}ol li.f p{color:#D9D4E8}ol li.f>b{background:#F3F0FA;color:var(--ink);box-shadow:none}
+@media(max-width:860px){.como{grid-template-columns:minmax(0,1fr)}.cel{order:2;width:min(76%,290px)}}
+.cond{border-radius:34px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px}.cond h2{font-size:clamp(24px,3vw,32px)}.cond b{color:var(--ink)}.cond ul{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--soft)}
+@media(max-width:760px){.cond{grid-template-columns:minmax(0,1fr)}}
+.fin{text-align:center;display:grid;justify-items:center;gap:20px;padding-top:0}.fin .v{font:600 clamp(40px,9vw,104px)/1.1 Unbounded,sans-serif;letter-spacing:-.045em;color:#000;filter:url(#vidrio);padding:.02em .1em .16em}
+footer{padding:26px 0 40px;font-size:15px;color:var(--soft)}footer .w{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}footer b{font:700 18px Unbounded,sans-serif;color:var(--ink)}footer a{color:var(--ink);font-weight:700}
+</style>
+<section class="band" id="redimir"><div class="w como">
+  <div class="cel" aria-hidden="true"><img src="bono-video.jpg" alt="" width="1080" height="1920" loading="lazy"><span>@tu_usuario</span></div>
+  <div><h2>Cómo reclamar tu premio</h2><ol>
+    <li class="glass"><b>1</b><div><h3>Gira con tu usuario</h3><p>Escribe el @ de Instagram desde el que vas a subir la historia.</p></div></li>
+    <li class="glass"><b>2</b><div><h3>Descarga tu bono</h3><p>La imagen sale con tu usuario impreso y en tamaño de historia.</p></div></li>
+    <li class="glass"><b>3</b><div><h3>Súbelo a tu historia y etiqueta a @redyzlab</h3><p>Tiene que ser desde el mismo usuario que aparece en el bono.</p></div></li><li class="glass f"><b>4</b><div><h3>Reclámalo por WhatsApp</h3><p>Escríbenos al 310 508 5540 con la foto de tu premio, la foto de tu historia y cómo lo quieres redimir.</p></div></li></ol></div></div></section>
+<section id="condiciones"><div class="w"><div class="cond glass"><h2>Condiciones</h2><ul><li><b>Redimible hasta el 30 de diciembre de 2026.</b></li><li><b>Los premios se entregan hasta el 15 de enero de 2027.</b></li><li>Una participación por persona.</li><li>Para reclamar es obligatorio subir el bono a una historia etiquetando a @redyzlab y enviarnos al WhatsApp 310 508 5540 la foto del premio, la foto de la historia y cómo quieres redimirlo.</li><li>La historia debe subirse desde el mismo usuario de Instagram que aparece en el bono.</li><li>El 50 % sale una vez cada <span class="ca">25</span> participantes y se usa en un solo servicio, por ejemplo un video o un catálogo.</li><li>El 50 % no aplica para paquetes de creación de contenido.</li></ul></div></div></section>
+<section class="band"><div class="w fin" style="padding-top:20px"><div class="v">Te toca girar</div><a class="btn" href="#jugar">Ir a la ruleta</a></div></section>
+<footer><div class="w"><b>REDYZ</b><span>By Marypaz Cadavid · Laboratorio creativo</span><a href="https://www.instagram.com/redyzlab/" target="_blank" rel="noopener">@redyzlab</a></div></footer>
+
+<style>
+dialog{border:0;color:var(--ink);padding:0;margin:auto}dialog::backdrop{background:rgba(222,215,240,.82)}
+#premio{width:min(94vw,440px);max-height:94svh;overflow:auto;border-radius:32px;background:linear-gradient(160deg,#fff,#F4F0FB)}
+#premio[open]{animation:sube .7s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{opacity:0;transform:translateY(30px) scale(.96)}}
+#premio .c{padding:22px 20px;display:grid;gap:12px;justify-items:center;text-align:center}
+#premio .quien{font-weight:700;color:var(--soft);overflow-wrap:anywhere}#premio h2{font-size:clamp(21px,6vw,27px)}
+#bono{width:min(100%,calc(44svh*9/16));aspect-ratio:9/16;border-radius:20px;background:#EDE8F8;box-shadow:0 22px 40px -22px rgba(80,70,130,.6)}
+#premio .in{text-align:center;font-weight:600}#premio .btn{width:100%;font-size:14px}#premio small{font-size:15px;color:var(--soft);line-height:1.4}
+</style>
+<dialog id="premio" aria-labelledby="pt"><div class="c"><p class="quien" id="pq"></p><h2 id="pt"></h2>
+  <img id="bono" alt="Tu bono de regalo">
+  <button class="btn" id="bajar" type="button">Guardar mi bono</button>
+  <small id="pd"></small>
+  <a class="btn sec" id="wa" target="_blank" rel="noopener" href="https://wa.me/573105085540">Reclamar por WhatsApp</a>
+  <button class="btn sec" id="sig" type="button">Cerrar</button></div></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+const SEG=['cincuenta','video','carrusel','video','historias','video','carrusel','historias'],A=360/SEG.length;
+
+/* ---------- dibujo de la ruleta ---------- */
+{const pt=(r,a)=>{a=(a-90)*Math.PI/180;return[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]},L='fill="none" stroke="#6F6596" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+ const ic={video:`<rect x="-17" y="-13" width="34" height="26" rx="8" ${L}/><path d="M-4 -6L7 0L-4 6Z" fill="#6F6596"/>`,carrusel:`<rect x="-9" y="-13" width="18" height="26" rx="5" ${L}/><path d="M-15 -9C-18 -8 -19 -6 -19 -4L-19 4C-19 6 -18 8 -15 9M15 -9C18 -8 19 -6 19 -4L19 4C19 6 18 8 15 9" ${L}/>`,historias:`<circle r="15" ${L} stroke-dasharray="13.6 5.25"/><path d="M0 -6L0 6M-6 0L6 0" ${L}/>`,cincuenta:'<path d="M0 12C-19 0 -12 -12 -5 -11C-2 -11 -1 -9 0 -7C1 -9 2 -11 5 -11C12 -12 19 0 0 12Z" fill="#D9CFF3"/>'};
+ const tx={video:['Edición de','un video'],carrusel:['Edición de','un carrusel'],historias:['Pack de','5 historias'],cincuenta:['50 %','descuento']},co={video:['#fff','#F1EEF9'],carrusel:['#F4F1FB','#DDD6EF'],historias:['#EAE4F6','#C9BEE3'],cincuenta:['#3b3650','#1d1b24']};
+ let h='<defs>'+TODOS.map(k=>`<radialGradient id="g-${k}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"><stop offset=".2" stop-color="${co[k][0]}"/><stop offset="1" stop-color="${co[k][1]}"/></radialGradient>`).join('')+'<radialGradient id="pe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#F5F2FB"/><stop offset="1" stop-color="#A9A1C8"/></radialGradient></defs><circle r="198" cy="7" fill="#6E6496" opacity=".18"/><circle r="198" fill="#EAE5F5" stroke="#fff" stroke-width="3"/>';
+ SEG.forEach((k,i)=>{const a=i*A,o=k==='cincuenta';h+=`<path d="M0 0L${pt(180,a-A/2).join(' ')}A180 180 0 0 1 ${pt(180,a+A/2).join(' ')}Z" fill="url(#g-${k})" stroke="#fff" stroke-width="2.5"/><g transform="rotate(${a})" text-anchor="middle" fill="${o?'#f8f8f4':'#1d1b24'}"><text y="${o?-138:-150}" style="font:700 ${o?'25px Unbounded':'16px Manrope'},sans-serif">${tx[k][0]}</text><text y="${o?-119:-132}" style="font:700 ${o?14.5:16}px Manrope,sans-serif">${tx[k][1]}</text><g transform="translate(0 -${o?90:94})">${ic[k]}</g></g>`});
+ for(let i=0;i<32;i++){const[x,y]=pt(189,i*11.25);h+=`<circle cx="${x}" cy="${y}" r="5.4" fill="url(#pe)"/>`}
+ $('gira').innerHTML=h;
+ if(!RM)$('fondo').innerHTML=Array.from({length:16},(_,i)=>{const s=5+(i*7%11)*1.6;return`<i style="left:${(i*61)%100}%;width:${s}px;height:${s}px;opacity:${.45+(i%4)*.14};animation-duration:${16+(i*5)%14}s;animation-delay:-${i*2.3}s"></i>`}).join('')}
+
+
+/* ---------- estado ---------- */
+const prueba=new URLSearchParams(location.search).has('prueba');
+let giro=false,ult=null,ang=0,turno=0,actual=null,urlB='',abierta=prueba,cfg={cada:25};
+const CERRADA='La ruleta abre muy pronto. Vuelve a intentar en un rato.';
+const estado=()=>{$('girar').disabled=giro||!abierta;$('chip').hidden=!prueba;$('chip').textContent='Modo prueba: este giro no cuenta'};
+async function ver(){const t=++turno;$('bajar').disabled=true;try{const b=await haz(ult.premio,'@'+ult.u,ult.num,ult.pr);if(t!==turno)return;actual=b;const l=new FileReader();l.onload=()=>{if(t===turno)$('bono').src=l.result};l.readAsDataURL(b);$('bajar').disabled=false}catch(e){if(t===turno)$('pd').textContent='No cargó la imagen del bono. Cierra y vuelve a intentar.'}}
+const PASOS='Súbelo a tu historia desde @usuario, etiqueta a @redyzlab y envíanos por WhatsApp la foto del premio, la de tu historia y cómo quieres redimirlo. Tienes hasta el 30 de diciembre.';
+$('bajar').onclick=()=>{guardaImg(actual,'Bono-Redyz-'+P[ult.premio].f+'.png','pd')};
+/* ---------- giro ---------- */
+function rueda(k){return new Promise(fin=>{const op=SEG.map((s,i)=>s===k?i:-1).filter(i=>i>=0),i=op[Math.random()*op.length|0],j=(Math.random()-.5)*A*.62;
+ const d=360*6+((-i*A+j-ang)%360+360)%360,a0=ang,T=RM?1:6400,g=$('gira'),mo=$('mono');let t0=0,u=Math.floor((ang+A/2)/A),tic=0;
+ const paso=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/T),q=1-Math.pow(1-p,3.6),w=Math.min(1,p/.16);ang=a0+d*q*(w*w*(3-2*w));g.style.transform=`rotate(${ang}deg)`;
+  const s=Math.floor((ang+A/2)/A);if(s!==u){u=s;tic=1}tic*=.86;mo.style.transform=`rotate(${-tic*9}deg)`;
+  if(p<1)requestAnimationFrame(paso);else{ang%=360;g.style.transform=`rotate(${ang}deg)`;mo.style.transform='';setTimeout(fin,450)}};requestAnimationFrame(paso)})}
+const sorteo=x=>{let r=Math.random()*TIPOS.reduce((s,k)=>s+x[k],0);for(const k of TIPOS)if((r-=x[k])<0)return k;return TIPOS.find(k=>x[k]>0)};
+/* el conteo y el premio se guardan juntos: las reglas de Firebase validan que el 50 % salga solo cuando toca */
+const intento=u=>fs.runTransaction(async t=>{
+ const ya=await t.get(PAR(u));if(ya.exists)return{...ya.data(),ya:true};
+ const[r,c]=[await t.get(REG()),await t.get(CON())];if(!r.exists||!c.exists)throw{code:'cerrada'};
+ const x=r.data(),num=c.data().n+1;if(x.max>0&&num>x.max)throw{code:'cupos'};
+ const premio=num%x.cada===0?'cincuenta':sorteo(x);
+ t.set(PAR(u),{usuario:u,premio,num,fecha:firebase.firestore.FieldValue.serverTimestamp(),historia:false,entregado:false});t.update(CON(),{n:num,ultimo:u});return{usuario:u,premio,num}});
+/* si dos personas giran a la vez, el segundo giro se vuelve a intentar con el conteo nuevo */
+const participa=async u=>{for(let i=0;;i++)try{return await intento(u)}catch(e){if(i>4||!['permission-denied','aborted','failed-precondition'].includes(e.code))throw e;await new Promise(r=>setTimeout(r,150+Math.random()*500))}};
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();if(giro||!abierta)return;
+ const u=$('usuario').value.trim().toLowerCase().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//,'').replace(/^@/,'').replace(/[/?].*$/,'');
+ if(!u)return di('Escribe tu usuario de Instagram.');if(!/^[a-z0-9._]{1,30}$/.test(u))return di('Ese usuario no parece válido. Usa letras, números, puntos o guion bajo.');
+ if(!prueba&&Date.now()>=CIERRE)return di('La dinámica cerró el 30 de diciembre. ¡Gracias por participar!');
+ di('Un momento…');giro=true;estado();$('usuario').blur();let x;
+ try{x=prueba?{usuario:u,premio:TODOS[Math.random()*4|0],num:0}:await participa(u)}catch(e){giro=false;estado();return di(e.code==='cupos'?'Se completaron los cupos de la dinámica. ¡Gracias por participar!':e.code==='cerrada'||e.code==='permission-denied'?CERRADA:'No pudimos registrar tu giro. Revisa tu conexión e intenta de nuevo.')}
+ di('');const{premio,num}=x;carga(premio).catch(()=>{});
+ if(!x.ya){$('gira').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});await rueda(premio)}
+ ult={u,premio,num,pr:prueba};$('pq').textContent=x.ya?'Ya participaste, @'+u+'. Este es tu regalo:':'¡Felicidades, @'+u+'!';$('pt').textContent=P[premio].t;$('pd').textContent=PASOS.replace('@usuario','@'+u);
+ $('wa').href='https://wa.me/573105085540?text='+encodeURIComponent(`Hola, Redyz. Giré la ruleta con @${u} y gané ${P[premio].m}.${prueba?'':' Mi código es '+cod(num)+'.'} Les envío la foto de mi premio y la foto de mi historia. Quiero redimirlo así: `);
+ $('bono').removeAttribute('src');giro=false;estado();$('premio').showModal();$('premio').scrollTop=0;ver()});
+$('sig').onclick=()=>$('premio').close();$('premio').addEventListener('close',()=>di(''));
+estado();
+if(!prueba){if(!fs)di(CERRADA);else REG().get().then(d=>{if(!d.exists)return di(CERRADA);cfg=d.data();abierta=true;document.querySelectorAll('.ca').forEach(e=>e.textContent=cfg.cada);estado()}).catch(e=>di(e.code==='permission-denied'?CERRADA:'No pudimos conectar. Revisa tu internet y recarga la página.'))}
+}
+</script>
+</body>
+</html>

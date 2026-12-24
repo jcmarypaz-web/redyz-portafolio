@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Panel · Ruleta de regalos Redyz</title><link rel="icon" href="orn-cincuenta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light only;--bg:#FAF9FD;--ink:#1d1b24;--soft:#5b5a66;--line:#DDD8EA;--lila:#6F6596}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;margin:0;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}p{margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:600}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lila);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(56px,8vw,104px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:8px 26px;border:0;border-radius:99px;font:600 15px/1.25 Unbounded,sans-serif;text-decoration:none;background:var(--ink);color:#f8f8f4;box-shadow:0 16px 28px -14px rgba(40,30,80,.6)}
+.btn.sec{background:var(--bg);color:var(--ink);box-shadow:5px 5px 12px var(--line),-5px -5px 12px #fff}.btn:disabled{opacity:.5;cursor:default}
+.in{min-height:50px;width:100%;border:0;border-radius:99px;padding:0 20px;background:#fff;box-shadow:inset 3px 3px 8px var(--line),inset -3px -3px 8px #fff,0 0 0 1px rgba(150,135,200,.25)}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.58));border:1px solid #fff;box-shadow:0 1px 0 #fff inset,0 24px 48px -24px rgba(90,80,140,.4)}
+.lead{color:var(--soft);max-width:54ch}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:radial-gradient(60vmax 55vmax at 16% 8%,#E4DDF6,transparent 68%) fixed,var(--bg)}h2{font-size:24px}
+.p{max-width:640px;margin:0 auto;padding:18px 16px 48px;display:grid;gap:20px}.p>header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.msg{min-height:22px;text-align:center;font-size:15px;color:#8A3355;font-weight:600}
+#entrar{width:min(92vw,420px);margin:0 auto;padding:9vh 0 40px}#entrar form{border-radius:34px;padding:30px 24px 24px;display:grid;gap:14px;margin-top:-26px}#entrar h1{font-size:25px;font-weight:600;text-align:center;margin-top:20px}#entrar p.i{text-align:center;color:var(--soft);font-size:16px}#entrar label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.falta{border-radius:28px;padding:22px;background:var(--ink);color:#f8f8f4}.falta b{display:block;font:600 clamp(24px,7vw,34px)/1.15 Unbounded,sans-serif;margin-bottom:6px}
+.barra{height:8px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}.barra i{display:block;height:100%;background:#D9CFF3;border-radius:9px}
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.num div{border-radius:20px;padding:12px 10px;font-size:14px;color:var(--soft);line-height:1.3}.num b{display:block;font:600 24px Unbounded,sans-serif;color:var(--ink)}
+.aj{border-radius:26px;padding:18px;display:grid;gap:14px}.aj h3,.lis h3{font-size:17px;font-weight:600}
+.aj label{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:center;font-size:16px;line-height:1.35}.aj label.t{grid-template-columns:minmax(0,1fr) auto}.aj small{display:block;color:var(--soft);font-size:14px}
+.aj .in{text-align:center;padding:0 8px}.aj input[type=checkbox],.fila input{width:26px;height:26px;accent-color:#1d1b24;margin:0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dl .btn{font-size:13px;padding:8px 10px}
+.lis{display:grid;gap:10px}.fila{border-radius:20px;padding:12px 14px;display:grid;gap:8px}.fila strong{overflow-wrap:anywhere}.fila span{color:var(--soft);font-size:15px}
+.fila div{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}.fila label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.fila button{min-height:44px;border:0;background:none;color:#8A3355;font-weight:700;font-size:15px;padding:0 4px;margin-left:auto}.fila.on{opacity:.62}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links .btn{font-size:13px;flex:1 1 180px}.fila .btn{min-height:44px;font-size:13px;padding:6px 16px}
+</style></head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="vidrio" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="erode" radius="1.1" result="er"/><feComposite in="SourceAlpha" in2="er" operator="out" result="edge"/>
+<feFlood flood-color="#5F5880"/><feComposite in2="edge" operator="in" result="ol"/><feFlood flood-color="#EFEEF6"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dx="-1.5" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="inner"/>
+<feGaussianBlur in="inner" stdDeviation="1.4" result="innerb"/><feFlood flood-color="#8C86B2" flood-opacity="0.9"/><feComposite in2="innerb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="innerc"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="2.8" result="er2"/><feComposite in="er" in2="er2" operator="out"/><feGaussianBlur stdDeviation="0.7" result="rimA"/>
+<feFlood flood-color="#FFF" flood-opacity=".95"/><feComposite in2="rimA" operator="in" result="rim"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="hb"/><feSpecularLighting in="hb" surfaceScale="5" specularConstant="1.15" specularExponent="30" lighting-color="#FFF" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting><feComposite in="sp" in2="er" operator="in" result="spec"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7" result="ds0"/><feFlood flood-color="#6E6496" flood-opacity=".26"/><feComposite in2="ds0" operator="in" result="ds"/>
+<feMerge><feMergeNode in="ds"/><feMergeNode in="body"/><feMergeNode in="innerc"/><feMergeNode in="rim"/><feMergeNode in="spec"/><feMergeNode in="ol"/></feMerge></filter><filter id="vidrioS" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="er"/><feComposite in="SourceAlpha" in2="er" operator="out" result="edge"/>
+<feFlood flood-color="#5F5880"/><feComposite in2="edge" operator="in" result="ol"/><feFlood flood-color="#EFEEF6"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="-1" dy="-1.8" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="inner"/>
+<feGaussianBlur in="inner" stdDeviation="0.9" result="innerb"/><feFlood flood-color="#8C86B2" flood-opacity="0.75"/><feComposite in2="innerb" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="innerc"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="1.7" result="er2"/><feComposite in="er" in2="er2" operator="out"/><feGaussianBlur stdDeviation="0.5" result="rimA"/>
+<feFlood flood-color="#FFF" flood-opacity=".95"/><feComposite in2="rimA" operator="in" result="rim"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="hb"/><feSpecularLighting in="hb" surfaceScale="3.5" specularConstant="1.15" specularExponent="30" lighting-color="#FFF" result="sp"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting><feComposite in="sp" in2="er" operator="in" result="spec"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4" result="ds0"/><feFlood flood-color="#6E6496" flood-opacity=".26"/><feComposite in2="ds0" operator="in" result="ds"/>
+<feMerge><feMergeNode in="ds"/><feMergeNode in="body"/><feMergeNode in="innerc"/><feMergeNode in="rim"/><feMergeNode in="spec"/><feMergeNode in="ol"/></feMerge></filter></svg>
+<main id="entrar" hidden><svg viewBox="-92 -56 184 150" width="150" height="122" style="overflow:visible;display:block;margin:0 auto" aria-hidden="true"><g filter="url(#vidrio)"><path d="M-6 6C-22 26 -40 48 -52 74L-38 70L-30 82C-22 56 -8 32 2 10Z"/><path d="M6 6C22 26 40 48 52 74L38 70L30 82C22 56 8 32 -2 10Z"/>
+<path d="M-4 0C-26 -34 -66 -44 -78 -28C-88 -12 -78 22 -58 26C-40 28 -18 14 -4 4Z"/><path d="M4 0C26 -34 66 -44 78 -28C88 -12 78 22 58 26C40 28 18 14 4 4Z"/></g>
+<g fill="none" stroke="#8C86B2" stroke-linecap="round" stroke-width="1.6" opacity=".75"><path d="M-12 -2C-30 -14 -48 -20 -60 -16M-12 4C-28 8 -42 12 -54 10M12 -2C30 -14 48 -20 60 -16M12 4C28 8 42 12 54 10"/></g>
+<g filter="url(#vidrio)"><rect x="-13" y="-13" width="26" height="28" rx="11"/></g></svg><form class="glass" id="fl"><h1>Panel de la ruleta</h1><p class="i">Entra con tu correo y tu contraseña de la agenda de SM.</p>
+<label>Correo<input class="in" id="correo" type="email" autocomplete="username" required></label><label>Contraseña<input class="in" id="clave" type="password" autocomplete="current-password" required></label>
+<button class="btn" id="be">Entrar</button><p class="msg" id="me" role="status"></p></form></main>
+<main class="p" id="dentro" hidden><header><h2>Panel</h2><button class="btn sec" id="salir" type="button">Salir</button></header>
+<div class="links"><a class="btn sec" href="./" target="_blank" rel="noopener">Ver la ruleta</a><a class="btn sec" href="./?prueba" target="_blank" rel="noopener">Girar en modo prueba</a></div>
+<div class="falta"><b id="ft"></b><span id="fd"></span><div class="barra"><i id="fb" style="width:0"></i></div></div>
+  <div class="num" id="num"></div><p class="msg" id="pm" role="status"></p>
+  <section class="aj glass"><h3>Reglas</h3>
+    <label><span>El 50 % sale cada<small>participantes registrados</small></span><input class="in" id="c-cada" type="number" inputmode="numeric" min="2"></label>
+    <label><span>Video<small>número más alto, más gente lo gana</small></span><input class="in" id="c-video" type="number" inputmode="numeric" min="0"></label>
+    <label><span>Carrusel</span><input class="in" id="c-carrusel" type="number" inputmode="numeric" min="0"></label>
+    <label><span>Pack de historias</span><input class="in" id="c-historias" type="number" inputmode="numeric" min="0"></label>
+    <label><span>Máximo de participantes<small>0 = sin límite</small></span><input class="in" id="c-max" type="number" inputmode="numeric" min="0"></label></section>
+  <section class="aj glass"><h3>Bonos en blanco</h3><div class="dl" id="dl"></div></section>
+  <section class="lis"><h3>Ganadores</h3><div class="lis" id="lista"></div></section></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+let lista=[],n=0,cfg=null,bajas=[];
+const INI={cada:25,video:6,carrusel:2,historias:2,max:0},CAMPOS=['cada',...TIPOS,'max'];
+const el=(t,x,p)=>{const e=document.createElement(t);if(x)e.textContent=x;p&&p.append(e);return e};
+const fallo=e=>e&&e.code==='permission-denied'?'Falta activar las reglas de la ruleta en Firebase, o esta cuenta no tiene permiso.':'No se pudo guardar. Revisa tu conexión e intenta de nuevo.';
+const mensaje=x=>`¡Hola, @${x.usuario}! 🤍 Giraste la ruleta de Redyz y ganaste ${P[x.premio].m}. Tu código es ${cod(x.num)}. Para reclamarlo: 1) sube tu bono a una historia desde @${x.usuario} y etiqueta a @redyzlab. 2) Envíanos al WhatsApp 310 508 5540 la foto del premio, la foto de la historia y cómo quieres redimirlo. Tienes hasta el 30 de diciembre y entregamos los premios hasta el 15 de enero.`;
+function pinta(){if(!cfg)return;
+ const f=cfg.cada-n%cfg.cada;$('ft').textContent=f===1?'El próximo gana 50 %':'Faltan '+f+' para el 50 %';$('fd').textContent=`${n} ${n===1?'giro':'giros'} · sale uno cada ${cfg.cada}`;$('fb').style.width=(cfg.cada-f)/cfg.cada*100+'%';
+ $('num').innerHTML=TODOS.map(k=>`<div class="glass"><b>${lista.filter(x=>x.premio===k).length}</b>${P[k].n}</div>`).join('');
+ for(const k of CAMPOS)if(document.activeElement!==$('c-'+k))$('c-'+k).value=cfg[k];
+ $('lista').replaceChildren(...lista.map(x=>{const d=el('article');d.className='fila glass'+(x.entregado?' on':'');const h=el('div','',d);el('strong','@'+x.usuario,h);el('span',(P[x.premio]?.c||'Regalo')+' · '+cod(x.num),h);const r=el('div','',d);
+  for(const[c,t]of[['historia','Subió la historia'],['entregado','Entregado']]){const l=el('label','',r),i=el('input','',l);i.type='checkbox';i.checked=!!x[c];l.append(t);i.onchange=()=>PAR(x.usuario).update({[c]:i.checked}).catch(e=>{i.checked=!i.checked;di(fallo(e),'pm')})}
+  const q=el('div','',d),bb=(t,fn)=>{const b=el('button',t,q);b.type='button';b.className='btn sec';b.style.color='var(--ink)';b.style.margin='0';b.onclick=()=>fn(b);return b};
+  bb('Su bono',async()=>{try{await guardaImg(await haz(x.premio,'@'+x.usuario,x.num),'Bono-Redyz-'+x.usuario+'.png')}catch(e){di('No cargó la imagen, intenta de nuevo.','pm')}});
+  bb('Copiar mensaje',async b=>{try{await navigator.clipboard.writeText(mensaje(x));b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar mensaje',2500)}catch(e){di('No se pudo copiar.','pm')}});
+  const b=el('button','Quitar',q);b.type='button';b.setAttribute('aria-label','Quitar a @'+x.usuario);let ok=0;b.onclick=()=>{if(!ok){ok=1;b.textContent='¿Seguro? Podrá girar otra vez';setTimeout(()=>{ok=0;b.textContent='Quitar'},3500);return}PAR(x.usuario).delete().catch(e=>di(fallo(e),'pm'))};return d}));
+ if(!lista.length)el('p','Aquí aparecerá cada persona cuando gire.',$('lista')).style.color='var(--soft)'}
+const guarda=async()=>{const v={};for(const k of CAMPOS)v[k]=$('c-'+k).value===''?NaN:Math.round(+$('c-'+k).value);
+ if(!(v.cada>=2&&v.cada<=500)||TIPOS.some(k=>!(v[k]>=0&&v[k]<=100))||!TIPOS.some(k=>v[k]>0)||!(v.max>=0))return di('Revisa los números de las reglas.','pm');
+ try{await REG().set(v);di('Reglas guardadas.','pm')}catch(e){di(fallo(e),'pm')}};
+for(const k of CAMPOS)$('c-'+k).addEventListener('change',guarda);
+$('dl').append(...TODOS.map(k=>{const b=el('button',P[k].c);b.type='button';b.className='btn sec';b.onclick=async()=>{try{di('','pm');await guardaImg(await haz(k),'Bono-Redyz-'+P[k].f+'.png')}catch(e){di('No cargó la imagen, intenta de nuevo.','pm')}};return b}));
+/* primer ingreso: deja listas las reglas y el conteo en cero; hasta entonces la ruleta no abre */
+async function abre(){try{if(!(await CON().get()).exists)await CON().set({n:0,ultimo:''});if(!(await REG().get()).exists)await REG().set(INI)}catch(e){$('ft').textContent='Ruleta cerrada';di(fallo(e),'pm');return}
+ const mal=e=>di(fallo(e),'pm');
+ bajas=[REG().onSnapshot(d=>{if(d.exists){cfg=d.data();pinta()}},mal),CON().onSnapshot(d=>{n=d.exists?d.data().n:0;pinta()},mal),fs.collection('ruleta_participantes').orderBy('num','desc').onSnapshot(s=>{lista=s.docs.map(d=>d.data());pinta()},mal)]}
+if(!auth){$('entrar').hidden=false;di('No pudimos conectar con Firebase. Recarga la página.','me')}
+else auth.onAuthStateChanged(u=>{bajas.forEach(f=>f());bajas=[];$('entrar').hidden=!!u;$('dentro').hidden=!u;if(u)abre();else lista=[]});
+$('fl').onsubmit=async e=>{e.preventDefault();$('be').disabled=true;di('','me');try{await auth.signInWithEmailAndPassword($('correo').value.trim(),$('clave').value);$('clave').value=''}catch(x){const k=x.code||'';di(/credential|password|user-not|email/.test(k)?'Correo o contraseña incorrectos.':k==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':'No pudimos entrar. Revisa tu conexión.','me')}$('be').disabled=false};
+$('salir').onclick=()=>auth.signOut();
+}
+</script></body></html>
