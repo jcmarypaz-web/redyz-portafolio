@@ -74,14 +74,14 @@ body{background:radial-gradient(60vmax 55vmax at 16% 8%,#E4DDF6,transparent 68%)
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="comun.js"></script>
+<script src="comun.js?v=2"></script>
 <script>
 {
 let lista=[],n=0,cfg=null,bajas=[];
 const INI={cada:25,video:6,carrusel:2,historias:2,max:0},CAMPOS=['cada',...TIPOS,'max'];
 const el=(t,x,p)=>{const e=document.createElement(t);if(x)e.textContent=x;p&&p.append(e);return e};
 const fallo=e=>e&&e.code==='permission-denied'?'Falta activar las reglas de la ruleta en Firebase, o esta cuenta no tiene permiso.':'No se pudo guardar. Revisa tu conexión e intenta de nuevo.';
-const mensaje=x=>`¡Hola, @${x.usuario}! 🤍 Giraste la ruleta de Redyz y ganaste ${P[x.premio].m}. Tu código es ${cod(x.num)}. Para reclamarlo: 1) sube tu bono a una historia desde @${x.usuario} y etiqueta a @redyzlab. 2) Envíanos al WhatsApp 310 508 5540 la foto del premio, la foto de la historia y cómo quieres redimirlo. Tienes hasta el 30 de diciembre y entregamos los premios hasta el 15 de enero.`;
+const mensaje=x=>`¡Hola, @${x.usuario}! 🤍 Giraste la ruleta de Redyz y ganaste ${P[x.premio].m}. Tu código es ${cod(x.num)}. Para reclamarlo: 1) sube tu bono a una historia desde @${x.usuario} y etiqueta a @redyz.lab. 2) Envíanos al WhatsApp 310 508 5540 la foto del premio, la foto de la historia y cómo quieres redimirlo. Tienes hasta el 30 de diciembre y entregamos los premios hasta el 15 de enero.`;
 function pinta(){if(!cfg)return;
  const f=cfg.cada-n%cfg.cada;$('ft').textContent=f===1?'El próximo gana 50 %':'Faltan '+f+' para el 50 %';$('fd').textContent=`${n} ${n===1?'giro':'giros'} · sale uno cada ${cfg.cada}`;$('fb').style.width=(cfg.cada-f)/cfg.cada*100+'%';
  $('num').innerHTML=TODOS.map(k=>`<div class="glass"><b>${lista.filter(x=>x.premio===k).length}</b>${P[k].n}</div>`).join('');

@@ -13,7 +13,7 @@ try{firebase.initializeApp(window.FIREBASE_CONFIG);fs=firebase.firestore();if(fi
 const REG=()=>fs.doc('ruleta_ajustes/reglas'),CON=()=>fs.doc('ruleta_estado/contador'),PAR=u=>fs.doc('ruleta_participantes/u-'+u);
 /* ---------- bono: imagen de historia con nombre ---------- */
 const NY=1406,base={},CIERRE=Date.parse('2026-12-31T05:00:00Z');
-const carga=k=>base[k]||=fetch('bono-'+k+'.jpg').then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{delete base[k];throw e});
+const carga=k=>base[k]||=fetch('bono-'+k+'.jpg?v=2').then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{delete base[k];throw e});
 async function haz(k,nom,num,muestra){
  const[img]=await Promise.all([carga(k).then(b=>createImageBitmap(b)),document.fonts.load('600 52px Unbounded').catch(()=>{}),document.fonts.load('600 26px Manrope').catch(()=>{})]);
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');g.drawImage(img,0,0);g.textAlign='center';g.textBaseline='middle';

@@ -133,14 +133,14 @@ ol li.f{background:linear-gradient(160deg,#35304a,#1d1b24 70%);color:#f8f8f4;bor
 footer{padding:26px 0 40px;font-size:15px;color:var(--soft)}footer .w{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}footer b{font:700 18px Unbounded,sans-serif;color:var(--ink)}footer a{color:var(--ink);font-weight:700}
 </style>
 <section class="band" id="redimir"><div class="w como">
-  <div class="cel" aria-hidden="true"><img src="bono-video.jpg" alt="" width="1080" height="1920" loading="lazy"><span>@tu_usuario</span></div>
+  <div class="cel" aria-hidden="true"><img src="bono-video.jpg?v=2" alt="" width="1080" height="1920" loading="lazy"><span>@tu_usuario</span></div>
   <div><h2>Cómo reclamar tu premio</h2><ol>
     <li class="glass"><b>1</b><div><h3>Gira con tu usuario</h3><p>Escribe el @ de Instagram desde el que vas a subir la historia.</p></div></li>
     <li class="glass"><b>2</b><div><h3>Descarga tu bono</h3><p>La imagen sale con tu usuario impreso y en tamaño de historia.</p></div></li>
-    <li class="glass"><b>3</b><div><h3>Súbelo a tu historia y etiqueta a @redyzlab</h3><p>Tiene que ser desde el mismo usuario que aparece en el bono.</p></div></li><li class="glass f"><b>4</b><div><h3>Reclámalo por WhatsApp</h3><p>Escríbenos al 310 508 5540 con la foto de tu premio, la foto de tu historia y cómo lo quieres redimir.</p></div></li></ol></div></div></section>
-<section id="condiciones"><div class="w"><div class="cond glass"><h2>Condiciones</h2><ul><li><b>Redimible hasta el 30 de diciembre de 2026.</b></li><li><b>Los premios se entregan hasta el 15 de enero de 2027.</b></li><li>Una participación por persona.</li><li>Para reclamar es obligatorio subir el bono a una historia etiquetando a @redyzlab y enviarnos al WhatsApp 310 508 5540 la foto del premio, la foto de la historia y cómo quieres redimirlo.</li><li>La historia debe subirse desde el mismo usuario de Instagram que aparece en el bono.</li><li>El 50 % sale una vez cada <span class="ca">25</span> participantes y se usa en un solo servicio, por ejemplo un video o un catálogo.</li><li>El 50 % no aplica para paquetes de creación de contenido.</li></ul></div></div></section>
+    <li class="glass"><b>3</b><div><h3>Súbelo a tu historia y etiqueta a @redyz.lab</h3><p>Tiene que ser desde el mismo usuario que aparece en el bono.</p></div></li><li class="glass f"><b>4</b><div><h3>Reclámalo por WhatsApp</h3><p>Escríbenos al 310 508 5540 con la foto de tu premio, la foto de tu historia y cómo lo quieres redimir.</p></div></li></ol></div></div></section>
+<section id="condiciones"><div class="w"><div class="cond glass"><h2>Condiciones</h2><ul><li><b>Redimible hasta el 30 de diciembre de 2026.</b></li><li><b>Los premios se entregan hasta el 15 de enero de 2027.</b></li><li>Una participación por persona.</li><li>Para reclamar es obligatorio subir el bono a una historia etiquetando a @redyz.lab y enviarnos al WhatsApp 310 508 5540 la foto del premio, la foto de la historia y cómo quieres redimirlo.</li><li>La historia debe subirse desde el mismo usuario de Instagram que aparece en el bono.</li><li>El 50 % sale una vez cada <span class="ca">25</span> participantes y se usa en un solo servicio, por ejemplo un video o un catálogo.</li><li>El 50 % no aplica para paquetes de creación de contenido.</li></ul></div></div></section>
 <section class="band"><div class="w fin" style="padding-top:20px"><div class="v">Te toca girar</div><a class="btn" href="#jugar">Ir a la ruleta</a></div></section>
-<footer><div class="w"><b>REDYZ</b><span>By Marypaz Cadavid · Laboratorio creativo</span><a href="https://www.instagram.com/redyzlab/" target="_blank" rel="noopener">@redyzlab</a></div></footer>
+<footer><div class="w"><b>REDYZ</b><span>By Marypaz Cadavid · Laboratorio creativo</span><a href="https://www.instagram.com/redyz.lab/" target="_blank" rel="noopener">@redyz.lab</a></div></footer>
 
 <style>
 dialog{border:0;color:var(--ink);padding:0;margin:auto}dialog::backdrop{background:rgba(222,215,240,.82)}
@@ -161,7 +161,7 @@ dialog{border:0;color:var(--ink);padding:0;margin:auto}dialog::backdrop{backgrou
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="comun.js"></script>
+<script src="comun.js?v=2"></script>
 <script>
 {
 const SEG=['cincuenta','video','carrusel','video','historias','video','carrusel','historias'],A=360/SEG.length;
@@ -183,7 +183,7 @@ let giro=false,ult=null,ang=0,turno=0,actual=null,urlB='',abierta=prueba,cfg={ca
 const CERRADA='La ruleta abre muy pronto. Vuelve a intentar en un rato.';
 const estado=()=>{$('girar').disabled=giro||!abierta;$('chip').hidden=!prueba;$('chip').textContent='Modo prueba: este giro no cuenta'};
 async function ver(){const t=++turno;$('bajar').disabled=true;try{const b=await haz(ult.premio,'@'+ult.u,ult.num,ult.pr);if(t!==turno)return;actual=b;const l=new FileReader();l.onload=()=>{if(t===turno)$('bono').src=l.result};l.readAsDataURL(b);$('bajar').disabled=false}catch(e){if(t===turno)$('pd').textContent='No cargó la imagen del bono. Cierra y vuelve a intentar.'}}
-const PASOS='Súbelo a tu historia desde @usuario, etiqueta a @redyzlab y envíanos por WhatsApp la foto del premio, la de tu historia y cómo quieres redimirlo. Tienes hasta el 30 de diciembre.';
+const PASOS='Súbelo a tu historia desde @usuario, etiqueta a @redyz.lab y envíanos por WhatsApp la foto del premio, la de tu historia y cómo quieres redimirlo. Tienes hasta el 30 de diciembre.';
 $('bajar').onclick=()=>{guardaImg(actual,'Bono-Redyz-'+P[ult.premio].f+'.png','pd')};
 /* ---------- giro ---------- */
 function rueda(k){return new Promise(fin=>{const op=SEG.map((s,i)=>s===k?i:-1).filter(i=>i>=0),i=op[Math.random()*op.length|0],j=(Math.random()-.5)*A*.62;
